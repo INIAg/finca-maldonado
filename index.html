@@ -1,35 +1,39 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta name="description" content="Salón Finca Maldonado: El lugar ideal para bodas, XV años y eventos corporativos. Celebra con elegancia y un servicio exclusivo.">
+    <meta name="description" content="Salón Finca Maldonado: El lugar ideal para bodas, XV años, posadas y eventos corporativos. Celebra con elegancia y un servicio exclusivo.">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-   <title>Salón Finca Maldonado | Elegancia para tus Eventos</title>
+    <title>Salón Finca Maldonado | Elegancia para tus Eventos</title>
     
     <meta property="og:title" content="Finca Maldonado | Eventos Exclusivos">
     <meta property="og:image" content="img/salon.jpg">
     <link rel="icon" type="image/jpeg" href="img/logo.jpg">
 
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
 
     <style>
         /* --- VARIABLES --- */
         :root {
             --dorado: #D4AF37;
-            --dorado-light: #f1d592;
-            --gradient-oro: linear-gradient(135deg, #af8910 0%, #D4AF37 50%, #f1d592 100%);
-            --negro-fondo: #050505;
-            --negro-card: rgba(20, 25, 35, 0.9);
+            --dorado-light: #f3e5ab;
+            --gradient-oro: linear-gradient(135deg, #af8910 0%, #D4AF37 50%, #f9e8a2 100%);
+            --negro-fondo: #050507;
+            --negro-card: rgba(16, 18, 24, 0.85);
             --blanco: #ffffff;
-            --gris-texto: #c6c7cc;
+            --gris-texto: #d0d2d6;
             --fuente-titulo: 'Cinzel', serif;
             --fuente-texto: 'Montserrat', sans-serif;
-            --neon-azul: #00f3ff;
-            --radius: 15px;
-            --shadow: 0 10px 30px rgba(212, 175, 55, 0.2);
-            --cempasuchil: #ff7518;
-            --morado-muertos: #5d3fd3;
+            --radius: 16px;
+            --shadow: 0 12px 35px rgba(0, 0, 0, 0.7), 0 0 20px rgba(212, 175, 55, 0.15);
+            
+            /* Paleta Navideña Elegante */
+            --rojo-navidad: #8b0000;
+            --rojo-vino: #5a0812;
+            --rojo-brillante: #c9182b;
+            --verde-pino: #0b2e1d;
+            --gradient-navidad: linear-gradient(135deg, #4a050d 0%, #8b0000 50%, #0b2e1d 100%);
         }
 
         * { margin: 0; padding: 0; box-sizing: border-box; scroll-behavior: smooth; }
@@ -43,330 +47,481 @@
             padding-top: 125px;
         }
 
-        h1, h2, h3 { font-family: var(--fuente-titulo); letter-spacing: 2px; }
+        h1, h2, h3, h4 { font-family: var(--fuente-titulo); letter-spacing: 2px; }
 
-        /* --- FONDO DE ESTRELLAS --- */
-        .fondo-animado { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: radial-gradient(ellipse at bottom, #1a1a1a 0%, #000000 100%); z-index: -10; overflow: hidden; }
-        #stars, #stars2, #stars3 { width: 1px; height: 1px; background: transparent; animation: animStar 50s linear infinite; box-shadow: 501px 811px #fff, 100px 200px #fff, 900px 100px #fff, 1200px 300px #fff, 1500px 600px #fff; }
-        #stars2 { width: 2px; height: 2px; animation: animStar 100s linear infinite; box-shadow: 300px 400px #fff, 600px 900px #fff, 100px 800px #fff; }
-        #stars3 { width: 3px; height: 3px; animation: animStar 150s linear infinite; box-shadow: 150px 250px #fff, 400px 700px #fff; }
+        /* --- FONDO DE ESTRELLAS Y NIEVE DORADA --- */
+        .fondo-animado { 
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%; 
+            background: radial-gradient(ellipse at bottom, #151013 0%, #050507 100%); 
+            z-index: -10; overflow: hidden; 
+        }
+        #stars, #stars2, #stars3 { width: 1px; height: 1px; background: transparent; animation: animStar 50s linear infinite; box-shadow: 501px 811px #fff, 100px 200px #f3e5ab, 900px 100px #fff, 1200px 300px #D4AF37, 1500px 600px #fff; }
+        #stars2 { width: 2px; height: 2px; animation: animStar 100s linear infinite; box-shadow: 300px 400px #f3e5ab, 600px 900px #fff, 100px 800px #D4AF37; }
+        #stars3 { width: 3px; height: 3px; animation: animStar 150s linear infinite; box-shadow: 150px 250px #fff, 400px 700px #D4AF37; }
         @keyframes animStar { from { transform: translateY(0px); } to { transform: translateY(-2000px); } }
 
+        /* Efecto de Nieve / Destellos Navideños */
+        .snowflake {
+            position: fixed;
+            top: -20px;
+            color: rgba(243, 229, 171, 0.45);
+            pointer-events: none;
+            z-index: -5;
+            user-select: none;
+            animation: caerNieve linear infinite;
+            text-shadow: 0 0 8px rgba(212, 175, 55, 0.5);
+        }
+        @keyframes caerNieve {
+            0% { transform: translateY(-20px) translateX(0) rotate(0deg); opacity: 0; }
+            15% { opacity: 0.7; }
+            85% { opacity: 0.7; }
+            100% { transform: translateY(105vh) translateX(35px) rotate(360deg); opacity: 0; }
+        }
+
         /* --- PRELOADER --- */
-        #preloader { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: #000; z-index: 9999; display: flex; justify-content: center; align-items: center; transition: opacity 0.5s ease; }
-        .spinner-dorado { width: 60px; height: 60px; border: 5px solid rgba(212, 175, 55, 0.3); border-top: 5px solid #D4AF37; border-radius: 50%; animation: girar 1s linear infinite; }
+        #preloader { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: #050507; z-index: 9999; display: flex; justify-content: center; align-items: center; transition: opacity 0.5s ease; }
+        .spinner-dorado { width: 65px; height: 65px; border: 4px solid rgba(212, 175, 55, 0.2); border-top: 4px solid var(--dorado); border-radius: 50%; animation: girar 1s cubic-bezier(0.5, 0.1, 0.5, 0.9) infinite; box-shadow: 0 0 20px rgba(212, 175, 55, 0.2); }
         @keyframes girar { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
 
         /* --- SCROLL REVEAL --- */
-        .reveal { opacity: 0; transform: translateY(50px); transition: all 1s ease-out; }
+        .reveal { opacity: 0; transform: translateY(40px); transition: all 0.9s cubic-bezier(0.25, 0.8, 0.25, 1); }
         .reveal.active { opacity: 1; transform: translateY(0); }
 
-        /* --- TOP BAR --- */
+        /* --- TOP BAR NAVIDEÑA --- */
         .top-bar {
             position: fixed; top: 0; left: 0; width: 100%; height: 40px;
-            background: linear-gradient(to right, var(--morado-muertos), var(--cempasuchil), var(--morado-muertos)); color: #fff;
+            background: linear-gradient(90deg, var(--verde-pino), var(--rojo-navidad), #6e040f, var(--rojo-navidad), var(--verde-pino));
+            background-size: 200% 100%;
+            animation: gradienteNavidad 10s ease infinite;
+            color: #fff;
             display: flex; align-items: center; justify-content: center;
-            font-weight: 700; font-size: 0.95rem; z-index: 1001;
-            text-transform: uppercase; letter-spacing: 1px;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.5);
-            text-align: center; padding: 0 10px; text-shadow: 1px 1px 2px rgba(0,0,0,0.8);
+            font-weight: 600; font-size: 0.88rem; z-index: 1001;
+            text-transform: uppercase; letter-spacing: 1.5px;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.7);
+            border-bottom: 1px solid rgba(212, 175, 55, 0.4);
+            text-align: center; padding: 0 15px; text-shadow: 0 2px 4px rgba(0,0,0,0.8);
+        }
+        .top-bar span { color: var(--dorado-light); font-weight: 700; margin: 0 6px; }
+        @keyframes gradienteNavidad {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
         }
 
         /* --- NAVBAR --- */
-        .navbar { position: fixed; top: 40px; left: 0; width: 100%; height: 85px; background-color: rgba(5, 5, 5, 0.95); border-bottom: 1px solid var(--dorado); display: flex; justify-content: space-between; align-items: center; padding: 0 5%; z-index: 1000; box-shadow: 0 5px 20px rgba(0,0,0,0.8); }
-        .nav-logo { font-family: var(--fuente-titulo); color: var(--dorado); font-size: 1.2rem; font-weight: bold; text-transform: uppercase; }
-        .hamburger { display: none; font-size: 1.8rem; color: var(--dorado); cursor: pointer; }
-        .nav-menu { display: flex; gap: 20px; transition: 0.3s; }
+        .navbar { 
+            position: fixed; top: 40px; left: 0; width: 100%; height: 85px; 
+            background-color: rgba(8, 8, 10, 0.88); 
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border-bottom: 1px solid rgba(212, 175, 55, 0.45); 
+            display: flex; justify-content: space-between; align-items: center; 
+            padding: 0 6%; z-index: 1000; 
+            box-shadow: 0 8px 30px rgba(0,0,0,0.75); 
+        }
+        .nav-logo { 
+            font-family: var(--fuente-titulo); 
+            background: var(--gradient-oro);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-size: 1.35rem; font-weight: 700; text-transform: uppercase; letter-spacing: 2.5px;
+            display: flex; align-items: center; gap: 10px;
+        }
+        .nav-logo i { -webkit-text-fill-color: var(--dorado); font-size: 1.1rem; filter: drop-shadow(0 0 5px rgba(212,175,55,0.5)); }
+        .hamburger { display: none; font-size: 1.8rem; color: var(--dorado); cursor: pointer; transition: 0.3s; }
+        .hamburger:hover { transform: scale(1.1); color: var(--dorado-light); }
+        .nav-menu { display: flex; gap: 18px; transition: 0.3s; }
         @media (max-width: 768px) {
             .hamburger { display: block; } 
-            .nav-menu { position: fixed; top: 125px; left: -100%; width: 100%; height: calc(100vh - 125px); background-color: rgba(0, 0, 0, 0.98); flex-direction: column; align-items: center; justify-content: center; gap: 40px; transition: 0.4s ease; border-top: 1px solid #333; }
+            .nav-menu { position: fixed; top: 125px; left: -100%; width: 100%; height: calc(100vh - 125px); background-color: rgba(5, 5, 7, 0.98); backdrop-filter: blur(20px); flex-direction: column; align-items: center; justify-content: center; gap: 35px; transition: 0.4s cubic-bezier(0.4, 0, 0.2, 1); border-top: 1px solid rgba(212, 175, 55, 0.2); }
             .nav-menu.active { left: 0; }
-            .top-bar { font-size: 0.7rem; }
+            .top-bar { font-size: 0.68rem; letter-spacing: 0.8px; }
         }
 
-        /* --- BOTONES STAR --- */
-        .btn-star { position: relative; padding: 10px 25px; background: #000000; font-size: 14px; font-weight: 600; color: var(--dorado); border: 2px solid var(--dorado); border-radius: 8px; transition: all 0.3s ease-in-out; cursor: pointer; font-family: var(--fuente-texto); text-transform: uppercase; overflow: hidden; }
-        .btn-star:hover, .btn-star.activo { background: var(--dorado); color: #000; box-shadow: 0 0 25px rgba(212, 175, 55, 0.5); }
+        /* --- BOTONES STAR (NAVEGACIÓN) --- */
+        .btn-star { 
+            position: relative; padding: 10px 26px; background: rgba(255, 255, 255, 0.02); 
+            font-size: 13px; font-weight: 600; color: var(--dorado); 
+            border: 1.5px solid rgba(212, 175, 55, 0.6); border-radius: 30px; 
+            transition: all 0.35s ease; cursor: pointer; 
+            font-family: var(--fuente-texto); text-transform: uppercase; 
+            letter-spacing: 1.5px; overflow: hidden; 
+        }
+        .btn-star:hover, .btn-star.activo { 
+            background: var(--gradient-oro); color: #000; 
+            border-color: transparent;
+            box-shadow: 0 0 25px rgba(212, 175, 55, 0.45); 
+            transform: translateY(-2px);
+        }
         .btn-star svg { fill: var(--dorado); }
-        .star-1, .star-2, .star-3, .star-4, .star-5, .star-6 { position: absolute; width: 10px; height: auto; z-index: -5; transition: 0.5s; opacity: 0; }
+        .star-1 { position: absolute; width: 10px; height: auto; z-index: -5; transition: 0.5s; opacity: 0; }
         .btn-star:hover .star-1 { top: -80%; left: -30%; opacity: 1; }
 
         /* --- VISTAS --- */
         .vista-seccion { display: none; animation: fadeIn 0.8s ease; }
         .vista-activa { display: block; }
-        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
 
         /* --- HERO --- */
         .hero { height: calc(100vh - 125px); background-size: cover; background-position: center; position: relative; display: flex; align-items: center; justify-content: center; text-align: center; transition: background-image 1.2s ease-in-out; }
-        .overlay { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: radial-gradient(circle, rgba(0,0,0,0.4) 0%, rgba(0,0,0,0.85) 100%); }
-        .hero-content { position: relative; z-index: 2; padding: 20px; max-width: 800px; }
-        .logo-principal { width: 180px; margin-bottom: 30px; filter: drop-shadow(0 0 10px rgba(212, 175, 55, 0.3)); }
-        .hero h1 { font-size: clamp(2rem, 5vw, 4rem); margin-bottom: 20px; text-transform: uppercase; background: var(--gradient-oro); -webkit-background-clip: text; -webkit-text-fill-color: transparent; font-weight: 700; }
+        .overlay { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: radial-gradient(circle, rgba(5,5,7,0.35) 0%, rgba(5,5,7,0.88) 100%); }
+        .hero-content { position: relative; z-index: 2; padding: 30px 20px; max-width: 850px; }
+        .logo-principal { width: 175px; margin-bottom: 25px; border-radius: 50%; border: 2px solid rgba(212, 175, 55, 0.5); padding: 5px; background: rgba(0,0,0,0.5); filter: drop-shadow(0 0 20px rgba(212, 175, 55, 0.35)); transition: transform 0.5s ease; }
+        .logo-principal:hover { transform: scale(1.05); }
+        .hero-badge { display: inline-block; padding: 6px 18px; border: 1px solid rgba(212, 175, 55, 0.4); border-radius: 50px; background: rgba(0,0,0,0.55); color: var(--dorado-light); font-size: 0.8rem; letter-spacing: 3px; text-transform: uppercase; margin-bottom: 18px; backdrop-filter: blur(5px); }
+        .hero h1 { font-size: clamp(2.2rem, 5.5vw, 4.2rem); margin-bottom: 18px; text-transform: uppercase; background: var(--gradient-oro); -webkit-background-clip: text; -webkit-text-fill-color: transparent; font-weight: 700; filter: drop-shadow(0 4px 12px rgba(0,0,0,0.8)); }
         
         /* --- QUIENES SOMOS Y CHEFS --- */
-        .quienes-somos { padding: 80px 20px; background: rgba(10, 10, 10, 0.8); border-bottom: 1px solid #222; }
-        .qs-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; max-width: 1100px; margin: 0 auto; align-items: center; }
-        .qs-texto h2 { color: var(--dorado); font-size: 2.5rem; margin-bottom: 20px; }
-        .qs-texto p { color: var(--gris-texto); margin-bottom: 20px; font-size: 1rem; }
-        .qs-img { position: relative; border: 2px solid var(--dorado); padding: 10px; }
-        .qs-img img { width: 100%; display: block; filter: sepia(20%); transition: 0.5s; }
-        .qs-img:hover img { filter: sepia(0%); }
-        @media (max-width: 768px) { .qs-grid { grid-template-columns: 1fr; } }
+        .quienes-somos { padding: 100px 20px; background: linear-gradient(180deg, rgba(10, 10, 12, 0.9) 0%, rgba(15, 12, 14, 0.85) 100%); border-bottom: 1px solid rgba(212, 175, 55, 0.15); }
+        .qs-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; max-width: 1150px; margin: 0 auto; align-items: center; }
+        .qs-texto h2 { background: var(--gradient-oro); -webkit-background-clip: text; -webkit-text-fill-color: transparent; font-size: 2.6rem; margin-bottom: 25px; position: relative; display: inline-block; }
+        .qs-texto h2::after { content: ''; position: absolute; bottom: -8px; left: 0; width: 60px; height: 2px; background: var(--gradient-oro); }
+        .qs-texto p { color: var(--gris-texto); margin-bottom: 20px; font-size: 1.05rem; line-height: 1.8; font-weight: 300; }
+        .qs-img { position: relative; border: 1px solid rgba(212, 175, 55, 0.5); padding: 12px; border-radius: 12px; background: rgba(212, 175, 55, 0.03); box-shadow: var(--shadow); }
+        .qs-img img { width: 100%; border-radius: 6px; display: block; filter: brightness(0.95) contrast(1.05); transition: 0.6s ease; }
+        .qs-img:hover img { filter: brightness(1.05) contrast(1.08); transform: scale(1.015); }
+        @media (max-width: 768px) { .qs-grid { grid-template-columns: 1fr; gap: 40px; } }
 
         /* --- BOTONES DORADOS --- */
-        .btn-dorado { padding: 15px 40px; border: 1px solid var(--dorado); color: var(--dorado); text-decoration: none; text-transform: uppercase; font-weight: 600; letter-spacing: 2px; transition: all 0.4s ease; background: rgba(0,0,0,0.3); cursor: pointer; display: inline-block; backdrop-filter: blur(5px); }
-        .btn-dorado:hover { background: var(--gradient-oro); color: black; box-shadow: 0 0 20px rgba(212, 175, 55, 0.4); transform: translateY(-3px); }
+        .btn-dorado { 
+            position: relative;
+            padding: 15px 42px; 
+            border: 1px solid var(--dorado); 
+            color: var(--dorado-light); 
+            text-decoration: none; 
+            text-transform: uppercase; 
+            font-weight: 600; 
+            font-size: 0.9rem;
+            letter-spacing: 2.5px; 
+            border-radius: 50px;
+            transition: all 0.4s ease; 
+            background: rgba(15, 12, 10, 0.65); 
+            cursor: pointer; 
+            display: inline-block; 
+            backdrop-filter: blur(8px); 
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.4);
+        }
+        .btn-dorado:hover { 
+            background: var(--gradient-oro); 
+            color: #000; 
+            border-color: transparent;
+            box-shadow: 0 0 25px rgba(212, 175, 55, 0.55); 
+            transform: translateY(-3px); 
+        }
+
+        /* --- BANNER TEMPORADA NAVIDEÑA (REEMPLAZA DÍA DE MUERTOS) --- */
+        .banner-navidad {
+            background: linear-gradient(135deg, var(--dorado) 0%, var(--rojo-navidad) 50%, var(--dorado) 100%);
+            padding: 2px;
+            text-align: center;
+            margin: 40px auto 30px auto;
+            max-width: 1150px;
+            border-radius: 24px;
+            box-shadow: 0 15px 45px rgba(139, 0, 0, 0.3), 0 0 30px rgba(212, 175, 55, 0.15);
+            position: relative;
+            overflow: hidden;
+        }
+        .banner-navidad-inner {
+            background: radial-gradient(circle at top, rgba(60, 8, 15, 0.92) 0%, rgba(8, 10, 12, 0.97) 75%);
+            padding: 55px 35px;
+            border-radius: 22px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+        .navidad-badge {
+            background: rgba(212, 175, 55, 0.15);
+            border: 1px solid rgba(212, 175, 55, 0.5);
+            color: var(--dorado-light);
+            padding: 6px 20px;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 18px;
+        }
+        .banner-navidad h2 {
+            background: var(--gradient-oro);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-size: clamp(1.8rem, 4vw, 2.8rem);
+            text-transform: uppercase;
+            margin-bottom: 18px;
+            filter: drop-shadow(0 2px 10px rgba(0,0,0,0.8));
+        }
+        .banner-navidad-desc {
+            color: var(--gris-texto);
+            font-size: 1.08rem;
+            margin-bottom: 35px;
+            max-width: 780px;
+            line-height: 1.7;
+            font-weight: 300;
+        }
+        .navidad-highlights {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+            width: 100%;
+            max-width: 900px;
+            margin-bottom: 35px;
+        }
+        .navidad-pill {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(212, 175, 55, 0.25);
+            padding: 22px 18px;
+            border-radius: 16px;
+            backdrop-filter: blur(8px);
+            transition: all 0.3s ease;
+        }
+        .navidad-pill:hover {
+            border-color: var(--dorado);
+            transform: translateY(-5px);
+            background: rgba(212, 175, 55, 0.07);
+        }
+        .navidad-pill i {
+            font-size: 1.8rem;
+            color: var(--dorado);
+            margin-bottom: 10px;
+        }
+        .navidad-pill h4 {
+            color: var(--blanco);
+            font-size: 1rem;
+            margin-bottom: 6px;
+        }
+        .navidad-pill p {
+            color: var(--gris-texto);
+            font-size: 0.85rem;
+            font-weight: 300;
+        }
+        .brindis-navideno {
+            background: rgba(139, 0, 0, 0.15);
+            border: 1px dashed rgba(212, 175, 55, 0.5);
+            padding: 22px 30px;
+            border-radius: 14px;
+            margin-bottom: 35px;
+            max-width: 650px;
+            font-style: italic;
+            box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.5);
+        }
+        .brindis-navideno p {
+            color: var(--dorado-light);
+            font-size: 1rem;
+            line-height: 1.7;
+        }
 
         /* --- SALONES --- */
         .salones { padding: 100px 20px; text-align: center; }
+        .salones > h2 { font-size: 2.8rem; background: var(--gradient-oro); -webkit-background-clip: text; -webkit-text-fill-color: transparent; text-transform: uppercase; margin-bottom: 15px; }
+        .salones-sub { color: var(--gris-texto); letter-spacing: 2px; text-transform: uppercase; font-size: 0.95rem; margin-bottom: 55px; }
         .grid-salones { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 40px; max-width: 1200px; margin: 0 auto; }
-        .card-salon { background: rgba(18, 18, 18, 0.95); border: 1px solid #222; overflow: hidden; transition: 0.5s; position: relative; border-radius: 4px; }
-        .card-salon:hover { transform: translateY(-10px); border-color: var(--dorado); box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
-        .img-container { position: relative; height: 280px; overflow: hidden; }
-        .img-container img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; }
-        .card-salon:hover .img-container img { transform: scale(1.1); }
-        .flecha-galeria { position: absolute; top: 50%; transform: translateY(-50%); background: rgba(0,0,0,0.6); color: var(--dorado); width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; z-index: 10; font-size: 1.2rem; border: 1px solid var(--dorado); transition: 0.3s; user-select: none; }
-        .flecha-galeria:hover { background: var(--dorado); color: black; }
-        .flecha-galeria.izquierda { left: 10px; }
-        .flecha-galeria.derecha { right: 10px; }
-        .capacidad { position: absolute; bottom: 15px; left: 15px; background: var(--gradient-oro); color: black; padding: 4px 12px; font-weight: bold; font-size: 0.75rem; border-radius: 2px; text-transform: uppercase; pointer-events: none; }
-        .info-salon { padding: 30px; text-align: left; }
-        .btn-seleccionar { background: transparent; border: 1px solid #444; color: #fff; padding: 10px 25px; cursor: pointer; transition: 0.3s; text-transform: uppercase; font-size: 0.8rem; }
-        .btn-seleccionar:hover { border-color: var(--dorado); color: var(--dorado); }
+        .card-salon { 
+            background: rgba(16, 16, 20, 0.9); 
+            border: 1px solid rgba(212, 175, 55, 0.2); 
+            overflow: hidden; transition: all 0.5s cubic-bezier(0.25, 0.8, 0.25, 1); 
+            position: relative; border-radius: 18px; 
+            box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+            cursor: pointer;
+        }
+        .card-salon:hover { transform: translateY(-12px); border-color: var(--dorado); box-shadow: 0 18px 40px rgba(0,0,0,0.8), 0 0 25px rgba(212, 175, 55, 0.2); }
+        .img-container { position: relative; height: 290px; overflow: hidden; }
+        .img-container img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.7s ease; }
+        .card-salon:hover .img-container img { transform: scale(1.08); }
+        .flecha-galeria { position: absolute; top: 50%; transform: translateY(-50%); background: rgba(0,0,0,0.65); backdrop-filter: blur(4px); color: var(--dorado); width: 42px; height: 42px; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; z-index: 10; font-size: 1.1rem; border: 1px solid rgba(212, 175, 55, 0.6); transition: 0.3s; user-select: none; }
+        .flecha-galeria:hover { background: var(--dorado); color: black; transform: translateY(-50%) scale(1.1); }
+        .flecha-galeria.izquierda { left: 12px; }
+        .flecha-galeria.derecha { right: 12px; }
+        .capacidad { position: absolute; bottom: 15px; left: 15px; background: var(--gradient-oro); color: black; padding: 6px 16px; font-weight: 700; font-size: 0.75rem; border-radius: 30px; text-transform: uppercase; letter-spacing: 1px; pointer-events: none; box-shadow: 0 4px 12px rgba(0,0,0,0.5); }
+        .info-salon { padding: 32px; text-align: left; }
+        .info-salon h3 { color: var(--dorado-light); font-size: 1.5rem; margin-bottom: 10px; }
+        .info-salon p { color: var(--gris-texto); font-size: 0.95rem; margin-bottom: 22px; font-weight: 300; }
+        .btn-seleccionar { background: transparent; border: 1px solid rgba(212, 175, 55, 0.5); color: var(--dorado-light); padding: 11px 28px; border-radius: 30px; cursor: pointer; transition: 0.3s; text-transform: uppercase; font-size: 0.8rem; font-weight: 600; letter-spacing: 1.5px; }
+        .card-salon:hover .btn-seleccionar { background: var(--gradient-oro); border-color: transparent; color: #000; box-shadow: 0 0 15px rgba(212, 175, 55, 0.4); }
 
-        /* --- BANNERS TEMPORADA --- */
-        .banners-temporada { padding: 80px 20px; text-align: center; background: rgba(5,5,5,0.9); border-top: 1px solid rgba(212, 175, 55, 0.3); border-bottom: 1px solid rgba(212, 175, 55, 0.3); }
-        .grid-banners { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 25px; max-width: 1200px; margin: 0 auto; }
+        /* --- BANNERS FECHAS ESPECIALES (BORDES RENOVADOS EN ORO Y CARMESÍ) --- */
+        .banners-temporada { padding: 90px 20px; text-align: center; background: rgba(8, 8, 10, 0.9); border-top: 1px solid rgba(212, 175, 55, 0.2); border-bottom: 1px solid rgba(212, 175, 55, 0.2); }
+        .grid-banners { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 30px; max-width: 1200px; margin: 0 auto; }
         
-        /* TARJETAS CON BORDES DIA DE MUERTOS */
-        .banner-item { position: relative; border-radius: 15px; overflow: hidden; border: 3px solid var(--morado-muertos); box-shadow: 0 0 15px var(--cempasuchil); transition: all 0.4s ease; padding: 40px 20px; display: flex; flex-direction: column; justify-content: center; align-items: center; cursor: pointer; min-height: 260px; background-size: cover; background-position: center; margin-bottom: 10px;}
-        .banner-item::after { content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0; border: 3px solid #ffffff; border-radius: 12px; pointer-events: none; z-index: 3; }
-        
-        .banner-item::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(135deg, rgba(0,0,0,0.85), rgba(20,20,20,0.7)); z-index: 1; transition: 0.4s; }
-        .banner-item:hover { transform: translateY(-10px); box-shadow: 0 10px 30px rgba(255, 117, 24, 0.6); border-color: var(--cempasuchil); }
-        .banner-item:hover::after { border-color: var(--morado-muertos); }
-        .banner-item:hover::before { background: linear-gradient(135deg, rgba(0,0,0,0.7), rgba(20,20,20,0.5)); }
+        .banner-item { 
+            position: relative; border-radius: 18px; overflow: hidden; 
+            border: 2px solid rgba(212, 175, 55, 0.55); 
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7), 0 0 15px rgba(212, 175, 55, 0.15); 
+            transition: all 0.45s ease; padding: 45px 25px; 
+            display: flex; flex-direction: column; justify-content: center; align-items: center; 
+            cursor: pointer; min-height: 280px; background-size: cover; background-position: center; 
+        }
+        .banner-item::after { 
+            content: ''; position: absolute; top: 8px; left: 8px; right: 8px; bottom: 8px; 
+            border: 1px solid rgba(243, 229, 171, 0.35); border-radius: 12px; 
+            pointer-events: none; z-index: 3; transition: 0.4s ease;
+        }
+        .banner-item::before { 
+            content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%; 
+            background: linear-gradient(135deg, rgba(5, 5, 7, 0.88), rgba(45, 8, 14, 0.72)); 
+            z-index: 1; transition: 0.4s; 
+        }
+        .banner-item:hover { 
+            transform: translateY(-10px); 
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.85), 0 0 25px rgba(212, 175, 55, 0.45); 
+            border-color: var(--dorado-light); 
+        }
+        .banner-item:hover::after { border-color: var(--dorado); }
+        .banner-item:hover::before { background: linear-gradient(135deg, rgba(5, 5, 7, 0.75), rgba(75, 10, 20, 0.6)); }
         .banner-content { position: relative; z-index: 2; pointer-events: none; }
-        .banner-content h3 { color: var(--dorado); font-size: 1.8rem; margin-bottom: 10px; text-transform: uppercase; font-family: var(--fuente-titulo); text-shadow: 0 2px 5px #000; }
-        .banner-content p { color: #fff; font-size: 1rem; margin-bottom: 25px; line-height: 1.4; text-shadow: 0 2px 5px #000; }
-        .btn-banner { display: inline-block; padding: 12px 30px; background: rgba(0,0,0,0.6); border: 1px solid var(--dorado); color: var(--dorado); text-transform: uppercase; font-size: 0.85rem; font-weight: bold; border-radius: 5px; transition: 0.3s; backdrop-filter: blur(5px); pointer-events: auto; cursor: pointer; }
-        .btn-banner:hover { background: var(--gradient-oro); color: black; box-shadow: 0 0 15px rgba(212, 175, 55, 0.5); }
+        .banner-content h3 { color: var(--dorado-light); font-size: 1.7rem; margin-bottom: 12px; text-transform: uppercase; font-family: var(--fuente-titulo); text-shadow: 0 2px 8px #000; }
+        .banner-content p { color: #f0f0f0; font-size: 0.98rem; margin-bottom: 25px; line-height: 1.5; text-shadow: 0 2px 6px #000; font-weight: 300; }
+        .btn-banner { display: inline-block; padding: 11px 30px; background: rgba(0,0,0,0.65); border: 1px solid var(--dorado); color: var(--dorado-light); text-transform: uppercase; font-size: 0.82rem; font-weight: 600; letter-spacing: 1.5px; border-radius: 30px; transition: 0.3s; backdrop-filter: blur(5px); pointer-events: auto; cursor: pointer; }
+        .btn-banner:hover { background: var(--gradient-oro); color: black; border-color: transparent; box-shadow: 0 0 18px rgba(212, 175, 55, 0.5); }
        
         .bg-bodas { background-image: url('img/salongrande.jpg'); }
         .bg-xv { background-image: url('img/salonchico.jpg'); }
         .bg-graduaciones { background-image: url('img/salonbaby.jpg'); }
-        
 
         /* --- SECCIÓN SERVICIOS (FEATURES) --- */
         .section-features { position: relative; display: flex; justify-content: center; align-items: center; padding: 100px 20px; background: transparent; overflow: hidden; }
         .section-features .container { width: 100%; max-width: 1200px; margin: auto; text-align: center; position: relative; z-index: 2; }
-        .section-features .title { font-size: 3rem; font-family: var(--fuente-titulo); font-weight: 700; margin-bottom: 25px; background: var(--gradient-oro); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; text-transform: uppercase; position: relative; }
-        .section-features .title::after { content: ''; position: absolute; bottom: -10px; left: 50%; transform: translateX(-50%); width: 100px; height: 3px; background: var(--gradient-oro); border-radius: 2px; }
-        .section-features .subtitle { font-size: 1.2rem; color: var(--gris-texto); margin-bottom: 50px; letter-spacing: 2px; text-transform: uppercase; }
-        .section-features .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; }
-        .section-features .feature { background: rgba(18, 18, 18, 0.6); backdrop-filter: blur(10px); border: 1px solid rgba(212, 175, 55, 0.2); border-radius: 20px; padding: 40px 30px; text-align: center; transition: all 0.4s ease; position: relative; overflow: hidden; cursor: pointer; }
+        .section-features .title { font-size: 2.8rem; font-family: var(--fuente-titulo); font-weight: 700; margin-bottom: 20px; background: var(--gradient-oro); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; text-transform: uppercase; position: relative; }
+        .section-features .title::after { content: ''; position: absolute; bottom: -10px; left: 50%; transform: translateX(-50%); width: 90px; height: 3px; background: var(--gradient-oro); border-radius: 2px; }
+        .section-features .subtitle { font-size: 1.05rem; color: var(--gris-texto); margin-bottom: 55px; letter-spacing: 2.5px; text-transform: uppercase; }
+        .section-features .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 32px; }
+        .section-features .feature { background: rgba(16, 16, 22, 0.65); backdrop-filter: blur(12px); border: 1px solid rgba(212, 175, 55, 0.22); border-radius: 22px; padding: 45px 32px; text-align: center; transition: all 0.4s ease; position: relative; overflow: hidden; cursor: pointer; box-shadow: 0 10px 25px rgba(0,0,0,0.4); }
         .section-features .feature::before { content: ''; position: absolute; top: 0; left: -100%; width: 100%; height: 100%; background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.1), transparent); transition: left 0.6s ease; }
-        .section-features .feature:hover { transform: translateY(-10px) scale(1.02); background: rgba(18, 18, 18, 0.9); border-color: rgba(212, 175, 55, 0.6); box-shadow: 0 10px 30px rgba(0,0,0,0.8); }
+        .section-features .feature:hover { transform: translateY(-10px); background: rgba(20, 20, 28, 0.9); border-color: rgba(212, 175, 55, 0.65); box-shadow: 0 15px 35px rgba(0,0,0,0.8), 0 0 20px rgba(212, 175, 55, 0.15); }
         .section-features .feature:hover::before { left: 100%; }
-        .section-features .feature-icon { font-size: 3.5rem; display: block; margin-bottom: 20px; color: var(--dorado); transition: transform 0.3s ease; }
-        .section-features .feature:hover .feature-icon { transform: scale(1.1) rotate(5deg); }
-        .section-features .feature h3 { font-size: 1.5rem; font-family: var(--fuente-titulo); color: var(--blanco); margin-bottom: 15px; }
-        .section-features .feature p { font-size: 1rem; color: var(--gris-texto); line-height: 1.6; }
+        .section-features .feature-icon { font-size: 3.2rem; display: block; margin-bottom: 22px; color: var(--dorado); transition: transform 0.35s ease; filter: drop-shadow(0 0 10px rgba(212,175,55,0.25)); }
+        .section-features .feature:hover .feature-icon { transform: scale(1.12) rotate(5deg); color: var(--dorado-light); }
+        .section-features .feature h3 { font-size: 1.45rem; font-family: var(--fuente-titulo); color: var(--blanco); margin-bottom: 14px; }
+        .section-features .feature p { font-size: 0.98rem; color: var(--gris-texto); line-height: 1.7; font-weight: 300; }
 
         /* --- CARRUSEL ANILLO 3D INTERACTIVO --- */
-        .stage { width: 100%; height: 600px; overflow: hidden; background: rgba(8, 8, 8, 0.85); position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; padding-top: 50px;}
+        .stage { width: 100%; height: 620px; overflow: hidden; background: radial-gradient(circle, rgba(20, 15, 18, 0.85) 0%, rgba(5, 5, 7, 0.95) 100%); position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; padding-top: 50px; border-bottom: 1px solid rgba(212, 175, 55, 0.15); }
         .container-3d { --z: 350px; perspective: 2000px; width: 250px; height: 350px; position: relative; top: 5%; }
-        .ring { width: 100%; height: 100%; transform-style: preserve-3d; animation: rotarAnillo 25s linear infinite; }
+        .ring { width: 100%; height: 100%; transform-style: preserve-3d; animation: rotarAnillo 28s linear infinite; }
         .ring:hover { animation-play-state: paused; }
         .img-3d { position: absolute; width: 100%; height: 100%; transform-style: preserve-3d; user-select: none; cursor: pointer; transition: transform 0.3s; transform: rotateY(var(--r)) translateZ(var(--z)); }
-        .img-3d img { width: 100%; height: 100%; object-fit: cover; border-radius: 10px; border: 2px solid var(--dorado); box-shadow: 0 0 20px rgba(0,0,0,0.8); transition: 0.3s; }
-        .img-3d:hover img { border-color: #fff; box-shadow: 0 0 30px rgba(212, 175, 55, 0.6); }
+        .img-3d img { width: 100%; height: 100%; object-fit: cover; border-radius: 12px; border: 2px solid var(--dorado); box-shadow: 0 0 25px rgba(0,0,0,0.85); transition: 0.3s; }
+        .img-3d:hover img { border-color: #fff; box-shadow: 0 0 35px rgba(212, 175, 55, 0.65); }
         @keyframes rotarAnillo { 0% { transform: rotateY(0deg); } 100% { transform: rotateY(360deg); } }
-        @media (max-width: 768px) { .stage { height: 400px; padding-top: 20px; } .container-3d { --z: 150px; width: 140px; height: 200px; } }
+        @media (max-width: 768px) { .stage { height: 420px; padding-top: 20px; } .container-3d { --z: 150px; width: 140px; height: 200px; } }
 
-        /* --- ESTILOS DEL VISOR DE FOTOS (LIGHTBOX) --- */
-        #visor-lightbox { display: none; position: fixed; z-index: 9999; top: 0; left: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.95); backdrop-filter: blur(8px); justify-content: center; align-items: center; flex-direction: column; }
-        #img-ampliada { max-width: 90%; max-height: 80vh; border: 2px solid var(--dorado); border-radius: 10px; box-shadow: 0 0 40px rgba(212, 175, 55, 0.4); animation: zoomIn 0.3s ease-out; }
+        /* --- VISOR DE FOTOS (LIGHTBOX) --- */
+        #visor-lightbox { display: none; position: fixed; z-index: 9999; top: 0; left: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.95); backdrop-filter: blur(10px); justify-content: center; align-items: center; flex-direction: column; }
+        #img-ampliada { max-width: 90%; max-height: 80vh; border: 2px solid var(--dorado); border-radius: 12px; box-shadow: 0 0 45px rgba(212, 175, 55, 0.45); animation: zoomIn 0.3s ease-out; }
         .cerrar-visor { position: absolute; top: 30px; right: 40px; color: var(--dorado); font-size: 50px; font-weight: bold; cursor: pointer; transition: 0.3s; }
         .cerrar-visor:hover { color: #fff; transform: scale(1.2); }
         @keyframes zoomIn { from { transform: scale(0.5); opacity: 0; } to { transform: scale(1); opacity: 1; } }
 
         /* --- SHOWS (FLIP CARDS) --- */
         .shows-section { display: flex; flex-direction: column; align-items: center; padding: 100px 20px; background: transparent; }
-        .shows-section .main-title { font-size: clamp(36px, 5vw, 56px); font-weight: 700; color: var(--dorado); text-transform: uppercase; margin-bottom: 50px; font-family: var(--fuente-titulo); text-align: center; }
+        .shows-section .main-title { font-size: clamp(32px, 4.5vw, 48px); font-weight: 700; background: var(--gradient-oro); -webkit-background-clip: text; -webkit-text-fill-color: transparent; text-transform: uppercase; margin-bottom: 55px; font-family: var(--fuente-titulo); text-align: center; }
         .card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 30px; width: 100%; max-width: 1200px; }
         .card { perspective: 1000px; cursor: pointer; position: relative; transform-style: preserve-3d; }
-        .card-inner { position: relative; width: 100%; min-height: 380px; transform-style: preserve-3d; border-radius: var(--radius); transition: transform 0.7s cubic-bezier(0.4, 0.2, 0.2, 1); }
+        .card-inner { position: relative; width: 100%; min-height: 390px; transform-style: preserve-3d; border-radius: var(--radius); transition: transform 0.7s cubic-bezier(0.4, 0.2, 0.2, 1); }
         .card.flipped .card-inner { transform: rotateY(180deg); }
-        .card-face { position: absolute; inset: 0; border-radius: var(--radius); background: var(--card-bg); box-shadow: var(--shadow); padding: 24px; display: flex; flex-direction: column; justify-content: space-between; backface-visibility: hidden; transform-style: preserve-3d; transition: box-shadow 0.3s, filter 0.3s; border: 1px solid rgba(212, 175, 55, 0.3); }
-        .card-face::before { content: ""; position: absolute; inset: 0; border-radius: var(--radius); box-shadow: 0 0 12px rgba(212, 175, 55, 0.25), 0 0 25px rgba(212, 175, 55, 0.15) inset; opacity: 0; transition: opacity 0.4s; }
-        .card:hover .card-face::before, .card.flipped .card-face::before { opacity: 1; animation: pulse 2s infinite alternate; }
-        @keyframes pulse { 0% { box-shadow: 0 0 12px rgba(212, 175, 55, 0.25), 0 0 25px rgba(212, 175, 55, 0.15) inset; } 50% { box-shadow: 0 0 22px rgba(212, 175, 55, 0.4), 0 0 35px rgba(212, 175, 55, 0.25) inset; } 100% { box-shadow: 0 0 12px rgba(212, 175, 55, 0.25), 0 0 25px rgba(212, 175, 55, 0.15) inset; } }
-        .card-front { background-blend-mode: overlay; background-color: rgba(0, 0, 0, 0.6); justify-content: flex-end; text-align: center; }
-        .card-front h2 { font-family: var(--fuente-titulo); font-size: 1.6rem; color: var(--dorado); margin-bottom: 0.5rem; text-shadow: 0 2px 5px black; }
-        .card-front p { font-size: 0.95rem; color: #fff; line-height: 1.5; text-shadow: 0 2px 5px black; }
+        .card-face { position: absolute; inset: 0; border-radius: var(--radius); box-shadow: var(--shadow); padding: 28px; display: flex; flex-direction: column; justify-content: space-between; backface-visibility: hidden; transform-style: preserve-3d; transition: box-shadow 0.3s, filter 0.3s; border: 1px solid rgba(212, 175, 55, 0.35); overflow: hidden; }
+        .card-face::before { content: ""; position: absolute; inset: 0; border-radius: var(--radius); box-shadow: 0 0 15px rgba(212, 175, 55, 0.25), 0 0 25px rgba(212, 175, 55, 0.15) inset; opacity: 0; transition: opacity 0.4s; }
+        .card:hover .card-face::before, .card.flipped .card-face::before { opacity: 1; }
+        .card-front { background-blend-mode: overlay; background-color: rgba(0, 0, 0, 0.55); justify-content: flex-end; text-align: center; }
+        .card-front h2 { font-family: var(--fuente-titulo); font-size: 1.6rem; color: var(--dorado-light); margin-bottom: 0.5rem; text-shadow: 0 2px 8px black; }
+        .card-front p { font-size: 0.9rem; color: #eee; line-height: 1.5; text-shadow: 0 2px 5px black; letter-spacing: 1px; }
         .bg-uno { background-image: url('img/robot.jpg'); background-size: cover; background-position: center; }
         .bg-dos { background-image: url('img/folclorico.jpg'); background-size: cover; background-position: center; }
         .bg-tres { background-image: url('img/canto1.jpg'); background-size: cover; background-position: center; }
         .bg-cuatro { background-image: url('img/canto2.jpg'); background-size: cover; background-position: center; }
-        .card-back { transform: rotateY(180deg); display: flex; flex-direction: column; justify-content: space-between; background: rgba(10, 10, 10, 0.95); }
-        .card-back h3 { font-family: var(--fuente-titulo); font-size: 1.4rem; color: var(--dorado); margin-bottom: 1rem; text-align: center; transform: translateZ(30px); }
+        .card-back { transform: rotateY(180deg); display: flex; flex-direction: column; justify-content: space-between; background: rgba(12, 12, 16, 0.96); backdrop-filter: blur(10px); }
+        .card-back h3 { font-family: var(--fuente-titulo); font-size: 1.4rem; color: var(--dorado); margin-bottom: 1.2rem; text-align: center; transform: translateZ(30px); }
         ul.features { list-style: none; padding: 0; margin: 0; flex-grow: 1; transform: translateZ(20px); }
-        ul.features li { margin-bottom: 0.8rem; padding-left: 1.4rem; position: relative; color: var(--gris-texto); font-size: 0.95rem; }
-        ul.features li::before { content: "✨"; position: absolute; left: 0; color: var(--dorado); font-size: 0.9rem; }
+        ul.features li { margin-bottom: 0.9rem; padding-left: 1.6rem; position: relative; color: var(--gris-texto); font-size: 0.95rem; }
+        ul.features li::before { content: "✦"; position: absolute; left: 0; color: var(--dorado); font-size: 1rem; }
         .cta-buttons { display: flex; gap: 12px; margin-top: 1.5rem; transform: translateZ(40px); }
-        .cta-buttons button { flex: 1; text-align: center; padding: 10px; border: none; cursor: pointer; border-radius: 8px; font-weight: 600; transition: all 0.3s; font-size: 0.9rem; font-family: var(--fuente-texto); position: relative; z-index: 20; pointer-events: auto; }
-        .cta-buttons button.primary { background: var(--dorado); color: #000; }
-        .cta-buttons button.primary:hover { background: #fff; box-shadow: 0 0 15px rgba(212, 175, 55, 0.5); }
-        @media (max-width: 768px) { .card-inner { min-height: 320px; } .card-face { padding: 18px; } .card-front h2 { font-size: 1.4rem; } .card-back h3 { font-size: 1.2rem; } }
+        .cta-buttons button { flex: 1; text-align: center; padding: 12px; border: none; cursor: pointer; border-radius: 30px; font-weight: 600; transition: all 0.3s; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 1px; font-family: var(--fuente-texto); position: relative; z-index: 20; pointer-events: auto; }
+        .cta-buttons button.primary { background: var(--gradient-oro); color: #000; }
+        .cta-buttons button.primary:hover { background: #fff; box-shadow: 0 0 18px rgba(212, 175, 55, 0.6); }
+        @media (max-width: 768px) { .card-inner { min-height: 330px; } .card-face { padding: 20px; } .card-front h2 { font-size: 1.4rem; } .card-back h3 { font-size: 1.2rem; } }
 
         /* --- SECCIÓN DE RESEÑAS INTEGRADAS --- */
-        .seccion-resenas-integrada {
-            padding: 50px 20px;
-            background: transparent;
-            text-align: center;
-            overflow: hidden;
-            width: 100%;
-        }
-        .unique-client-carousel {
-            position: relative;
-            max-width: 1000px;
-            width: 100%;
-            margin: 0 auto;
-            overflow: hidden;
-            padding: 20px 0;
-            z-index: 5;
-        }
-        .carousel-wrapper {
-            overflow: hidden;
-            width: 100%;
-        }
-        .carousel-track {
-            display: flex;
-            width: calc(320px * 10); /* 5 items duplicados */
-            animation: scroll-resenas 35s linear infinite;
-        }
-        .carousel-track:hover {
-            animation-play-state: paused;
-        }
-        .carousel-item {
-            min-width: 300px;
-            margin: 0 10px;
-            box-sizing: border-box;
-        }
+        .seccion-resenas-integrada { padding: 60px 20px; background: transparent; text-align: center; overflow: hidden; width: 100%; }
+        .unique-client-carousel { position: relative; max-width: 1050px; width: 100%; margin: 0 auto; overflow: hidden; padding: 25px 0; z-index: 5; }
+        .carousel-wrapper { overflow: hidden; width: 100%; }
+        .carousel-track { display: flex; width: calc(320px * 10); animation: scroll-resenas 35s linear infinite; }
+        .carousel-track:hover { animation-play-state: paused; }
+        .carousel-item { min-width: 300px; margin: 0 10px; box-sizing: border-box; }
         .review-card {
-            background-color: rgba(18, 18, 18, 0.85);
+            background-color: rgba(16, 16, 22, 0.85);
             border: 1px solid rgba(212, 175, 55, 0.3);
-            border-radius: 15px;
-            padding: 25px;
-            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5);
+            border-radius: 18px;
+            padding: 28px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.6);
             display: flex;
             flex-direction: column;
             justify-content: space-between;
-            min-height: 220px;
+            min-height: 230px;
             text-align: left;
-            transition: all 0.3s ease;
-            backdrop-filter: blur(5px);
+            transition: all 0.35s ease;
+            backdrop-filter: blur(8px);
         }
         .review-card:hover {
             border-color: var(--dorado);
-            transform: translateY(-5px);
-            box-shadow: 0 10px 25px rgba(212, 175, 55, 0.2);
+            transform: translateY(-6px);
+            box-shadow: 0 12px 30px rgba(212, 175, 55, 0.22);
         }
-        .review-text {
-            font-size: 0.95rem;
-            color: #c6c7cc;
-            margin-bottom: 20px;
-            line-height: 1.6;
-            font-style: italic;
-        }
-        .reviewer-info {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            border-top: 1px solid rgba(255,255,255,0.1);
-            padding-top: 15px;
-        }
-        .reviewer-name {
-            font-weight: bold;
-            color: var(--dorado);
-            font-family: var(--fuente-titulo);
-            text-transform: uppercase;
-            font-size: 0.9rem;
-            letter-spacing: 1px;
-        }
-        .stars {
-            color: var(--dorado);
-            font-size: 1.1rem;
-        }
-        .fade-overlay {
-            position: absolute;
-            top: 0;
-            width: 15%;
-            height: 100%;
-            pointer-events: none;
-            z-index: 10;
-        }
-        .fade-overlay.left {
-            left: 0;
-            background: linear-gradient(to right, rgba(5, 5, 5, 1) 0%, rgba(5, 5, 5, 0) 100%);
-        }
-        .fade-overlay.right {
-            right: 0;
-            background: linear-gradient(to left, rgba(5, 5, 5, 1) 0%, rgba(5, 5, 5, 0) 100%);
-        }
-        @keyframes scroll-resenas {
-            0% { transform: translateX(0); }
-            100% { transform: translateX(-50%); }
-        }
-        @media (max-width: 768px) {
-            .carousel-item { min-width: 260px; margin: 0 10px; }
-            .fade-overlay { width: 10%; }
-        }
+        .review-text { font-size: 0.95rem; color: var(--gris-texto); margin-bottom: 20px; line-height: 1.65; font-style: italic; font-weight: 300; }
+        .reviewer-info { display: flex; justify-content: space-between; align-items: center; border-top: 1px solid rgba(212, 175, 55, 0.15); padding-top: 15px; }
+        .reviewer-name { font-weight: 700; color: var(--dorado-light); font-family: var(--fuente-titulo); text-transform: uppercase; font-size: 0.9rem; letter-spacing: 1px; }
+        .stars { color: var(--dorado); font-size: 1rem; }
+        .fade-overlay { position: absolute; top: 0; width: 15%; height: 100%; pointer-events: none; z-index: 10; }
+        .fade-overlay.left { left: 0; background: linear-gradient(to right, rgba(5, 5, 7, 1) 0%, rgba(5, 5, 7, 0) 100%); }
+        .fade-overlay.right { right: 0; background: linear-gradient(to left, rgba(5, 5, 7, 1) 0%, rgba(5, 5, 7, 0) 100%); }
+        @keyframes scroll-resenas { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+        @media (max-width: 768px) { .carousel-item { min-width: 260px; margin: 0 10px; } .fade-overlay { width: 10%; } }
 
-        /* --- TARJETAS INTERACTIVAS (FORMATO VERTICAL RESTAURANTE) --- */
-        .seccion-restaurante { padding: 50px 20px 100px 20px; color: var(--blanco); text-align: center; }
-        .titulo-restaurante { font-size: 3rem; color: var(--dorado); margin-bottom: 10px; text-transform: uppercase; }
-        .subtitulo-restaurante { color: var(--gris-texto); margin-bottom: 20px; font-size: 1.1rem; }
-        .nota-temporada { font-size: 0.9rem; color: #888; font-style: italic; margin-bottom: 40px; }
+        /* --- TARJETAS INTERACTIVAS (RESTAURANTE) --- */
+        .seccion-restaurante { padding: 60px 20px 100px 20px; color: var(--blanco); text-align: center; }
+        .titulo-restaurante { font-size: 2.8rem; background: var(--gradient-oro); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 10px; text-transform: uppercase; }
+        .subtitulo-restaurante { color: var(--gris-texto); margin-bottom: 18px; font-size: 1.1rem; letter-spacing: 1.5px; }
+        .nota-temporada { font-size: 0.9rem; color: #999; font-style: italic; margin-bottom: 40px; }
         .submenu-restaurante { display: flex; justify-content: center; gap: 15px; margin-bottom: 50px; flex-wrap: wrap; }
-        .btn-menu { background: transparent; border: 1px solid #444; color: var(--gris-texto); padding: 10px 25px; cursor: pointer; font-weight: 500; border-radius: 30px; transition: all 0.3s ease; text-transform: uppercase; font-size: 0.85rem; letter-spacing: 1px; }
-        .btn-menu:hover, .btn-menu.activo { border-color: var(--dorado); color: var(--dorado); background: rgba(212, 175, 55, 0.1); }
-        .menu-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 25px; max-width: 1100px; margin: 0 auto 50px auto; }
-        .tarjeta-interactiva { position: relative; height: 500px; border-radius: 15px; overflow: hidden; cursor: pointer; box-shadow: 0 10px 20px rgba(0,0,0,0.5); border: 1px solid #333; transition: transform 0.3s ease, border-color 0.3s ease; }
-        .tarjeta-interactiva:hover { transform: translateY(-5px); border-color: var(--dorado); }
+        .btn-menu { background: rgba(255,255,255,0.03); border: 1px solid rgba(212, 175, 55, 0.3); color: var(--gris-texto); padding: 11px 28px; cursor: pointer; font-weight: 600; border-radius: 30px; transition: all 0.3s ease; text-transform: uppercase; font-size: 0.82rem; letter-spacing: 1.5px; }
+        .btn-menu:hover, .btn-menu.activo { border-color: transparent; color: #000; background: var(--gradient-oro); box-shadow: 0 0 18px rgba(212, 175, 55, 0.35); }
+        .menu-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 28px; max-width: 1150px; margin: 0 auto 50px auto; }
+        .tarjeta-interactiva { position: relative; height: 480px; border-radius: 18px; overflow: hidden; cursor: pointer; box-shadow: 0 12px 28px rgba(0,0,0,0.6); border: 1px solid rgba(212, 175, 55, 0.22); transition: transform 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease; }
+        .tarjeta-interactiva:hover { transform: translateY(-8px); border-color: var(--dorado); box-shadow: 0 15px 35px rgba(0,0,0,0.8), 0 0 20px rgba(212, 175, 55, 0.2); }
         .tarjeta-bg { width: 100%; height: 100%; background-size: cover; background-position: center; transition: transform 0.8s ease; }
-        .tarjeta-overlay { position: absolute; bottom: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(to top, rgba(0,0,0,0.95) 5%, rgba(0,0,0,0.5) 30%, transparent 60%); display: flex; flex-direction: column; justify-content: flex-end; padding: 25px; transition: all 0.4s ease; }
-        .tarjeta-titulo { font-family: var(--fuente-titulo); color: var(--dorado); font-size: 1.6rem; margin-bottom: 5px; text-shadow: 0 2px 10px rgba(0,0,0,0.9); transition: margin 0.4s ease; }
-        .tarjeta-desc { color: #ddd; font-size: 1rem; max-height: 0; opacity: 0; overflow: hidden; transition: all 0.6s cubic-bezier(0.25, 0.8, 0.25, 1); font-weight: 300; line-height: 1.5; }
-        .tarjeta-interactiva.activa .tarjeta-bg { transform: scale(1.05); }
-        .tarjeta-interactiva.activa .tarjeta-overlay { background: rgba(0, 0, 0, 0.88); justify-content: center; align-items: center; text-align: center; padding: 40px; }
-        .tarjeta-interactiva.activa .tarjeta-titulo { margin-bottom: 20px; font-size: 1.9rem; }
+        .tarjeta-overlay { position: absolute; bottom: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(to top, rgba(0,0,0,0.95) 5%, rgba(0,0,0,0.5) 35%, transparent 65%); display: flex; flex-direction: column; justify-content: flex-end; padding: 28px; transition: all 0.4s ease; }
+        .tarjeta-titulo { font-family: var(--fuente-titulo); color: var(--dorado-light); font-size: 1.55rem; margin-bottom: 5px; text-shadow: 0 2px 10px rgba(0,0,0,0.9); transition: margin 0.4s ease; }
+        .tarjeta-desc { color: #e0e0e0; font-size: 0.98rem; max-height: 0; opacity: 0; overflow: hidden; transition: all 0.6s cubic-bezier(0.25, 0.8, 0.25, 1); font-weight: 300; line-height: 1.6; }
+        .tarjeta-interactiva.activa .tarjeta-bg { transform: scale(1.06); }
+        .tarjeta-interactiva.activa .tarjeta-overlay { background: rgba(8, 8, 12, 0.9); backdrop-filter: blur(6px); justify-content: center; align-items: center; text-align: center; padding: 40px; }
+        .tarjeta-interactiva.activa .tarjeta-titulo { margin-bottom: 18px; font-size: 1.85rem; color: var(--dorado); }
         .tarjeta-interactiva.activa .tarjeta-desc { max-height: 300px; opacity: 1; }
-        .icono-touch { position: absolute; top: 20px; right: 20px; color: var(--dorado); background: rgba(0,0,0,0.6); border-radius: 50%; width: 35px; height: 35px; display: flex; align-items: center; justify-content: center; font-size: 0.9rem; border: 1px solid var(--dorado); animation: parpadeo 2.5s infinite; z-index: 5; }
+        .icono-touch { position: absolute; top: 18px; right: 18px; color: var(--dorado-light); background: rgba(0,0,0,0.65); backdrop-filter: blur(4px); border-radius: 50%; width: 38px; height: 38px; display: flex; align-items: center; justify-content: center; font-size: 0.9rem; border: 1px solid rgba(212, 175, 55, 0.6); z-index: 5; }
 
         /* --- PROMOCIONES RESTAURANTE --- */
-        .seccion-promociones { padding: 80px 20px; background: linear-gradient(135deg, rgba(15,15,15,0.95) 0%, rgba(30,25,10,0.8) 100%); border-top: 1px solid rgba(212, 175, 55, 0.3); border-bottom: 1px solid rgba(212, 175, 55, 0.3); text-align: center; margin: 40px 0; }
-        .promos-grid { display: flex; justify-content: center; gap: 30px; max-width: 1100px; margin: 40px auto 0; flex-wrap: wrap; }
-        .tarjeta-promo { background: rgba(5, 5, 5, 0.8); border: 1px dashed var(--dorado); border-radius: 10px; padding: 40px 30px; width: 320px; transition: all 0.4s ease; position: relative; overflow: hidden; }
-        .tarjeta-promo:hover { transform: translateY(-5px); background: rgba(212, 175, 55, 0.05); border-style: solid; box-shadow: 0 10px 25px rgba(0,0,0,0.8); }
-        .tarjeta-promo i { font-size: 2.5rem; color: var(--dorado); margin-bottom: 20px; display: inline-block; transition: transform 0.3s ease; }
-        .tarjeta-promo:hover i { transform: scale(1.1) rotate(5deg); }
-        .tarjeta-promo h3 { color: var(--dorado); font-size: 1.4rem; margin-bottom: 15px; text-transform: uppercase; font-family: var(--fuente-titulo); }
-        .tarjeta-promo p { color: var(--gris-texto); font-size: 0.95rem; line-height: 1.6; }
-        .etiqueta-promo { position: absolute; top: 20px; right: -40px; background: var(--dorado); color: #000; font-weight: bold; font-size: 0.75rem; padding: 5px 45px; transform: rotate(45deg); text-transform: uppercase; letter-spacing: 1px; box-shadow: 0 2px 5px rgba(0,0,0,0.5); }
+        .seccion-promociones { padding: 90px 20px; background: linear-gradient(135deg, rgba(12,12,15,0.95) 0%, rgba(45,10,15,0.85) 50%, rgba(12,12,15,0.95) 100%); border-top: 1px solid rgba(212, 175, 55, 0.3); border-bottom: 1px solid rgba(212, 175, 55, 0.3); text-align: center; margin: 40px 0; }
+        .promos-grid { display: flex; justify-content: center; gap: 30px; max-width: 1150px; margin: 45px auto 0; flex-wrap: wrap; }
+        .tarjeta-promo { background: rgba(8, 8, 12, 0.85); backdrop-filter: blur(10px); border: 1px dashed rgba(212, 175, 55, 0.6); border-radius: 16px; padding: 42px 30px; width: 330px; transition: all 0.4s ease; position: relative; overflow: hidden; box-shadow: 0 10px 25px rgba(0,0,0,0.5); }
+        .tarjeta-promo:hover { transform: translateY(-8px); background: rgba(20, 15, 18, 0.95); border-style: solid; border-color: var(--dorado); box-shadow: 0 15px 35px rgba(0,0,0,0.8), 0 0 20px rgba(212, 175, 55, 0.2); }
+        .tarjeta-promo i { font-size: 2.6rem; color: var(--dorado); margin-bottom: 20px; display: inline-block; transition: transform 0.3s ease; }
+        .tarjeta-promo:hover i { transform: scale(1.12) rotate(5deg); color: var(--dorado-light); }
+        .tarjeta-promo h3 { color: var(--dorado-light); font-size: 1.4rem; margin-bottom: 14px; text-transform: uppercase; font-family: var(--fuente-titulo); }
+        .tarjeta-promo p { color: var(--gris-texto); font-size: 0.95rem; line-height: 1.65; font-weight: 300; }
+        .etiqueta-promo { position: absolute; top: 20px; right: -40px; background: var(--gradient-oro); color: #000; font-weight: 700; font-size: 0.72rem; padding: 5px 45px; transform: rotate(45deg); text-transform: uppercase; letter-spacing: 1px; box-shadow: 0 2px 8px rgba(0,0,0,0.5); }
 
         /* --- UBICACIÓN --- */
-        .ubicacion-section { padding: 100px 20px; background: rgba(0, 0, 0, 0.85); text-align: center; }
-        .contenedor-mapa { max-width: 1000px; margin: 40px auto 0; padding: 10px; border: 1px solid var(--dorado); background: rgba(212, 175, 55, 0.05); }
+        .ubicacion-section { padding: 100px 20px; background: rgba(5, 5, 7, 0.9); text-align: center; border-top: 1px solid rgba(212, 175, 55, 0.15); }
+        .ubicacion-section h2 { background: var(--gradient-oro); -webkit-background-clip: text; -webkit-text-fill-color: transparent; font-size: 2.6rem; text-transform: uppercase; margin-bottom: 15px; }
+        .contenedor-mapa { max-width: 1050px; margin: 35px auto 25px; padding: 12px; border: 1px solid rgba(212, 175, 55, 0.45); border-radius: 18px; background: rgba(212, 175, 55, 0.03); box-shadow: var(--shadow); overflow: hidden; }
+        .contenedor-mapa iframe { border-radius: 10px; display: block; }
 
         /* --- FOOTER & BOTÓN FLOTANTE --- */
-        footer { padding: 60px 20px; text-align: center; border-top: 1px solid #111; color: #666; font-size: 0.9rem; letter-spacing: 1px; background: rgba(0,0,0,0.95); }
-        .social-icons { margin-bottom: 20px; }
-        .social-icons a { color: var(--dorado); font-size: 1.5rem; margin: 0 15px; transition: 0.3s; }
-        .social-icons a:hover { color: #fff; transform: scale(1.2); }
-        .btn-whatsapp-flotante { position: fixed; bottom: 30px; right: 30px; width: 60px; height: 60px; background-color: #25d366; color: white; border-radius: 50%; text-align: center; font-size: 35px; box-shadow: 0 4px 10px rgba(0,0,0,0.5); z-index: 2000; display: flex; align-items: center; justify-content: center; text-decoration: none; transition: all 0.3s ease; border: 2px solid var(--dorado); }
-        .btn-whatsapp-flotante:hover { transform: scale(1.1); box-shadow: 0 0 20px #25d366; }
+        footer { padding: 65px 20px; text-align: center; border-top: 1px solid rgba(212, 175, 55, 0.2); color: #888; font-size: 0.9rem; letter-spacing: 1.5px; background: rgba(3, 3, 5, 0.98); }
+        .social-icons { margin-bottom: 25px; }
+        .social-icons a { display: inline-flex; align-items: center; justify-content: center; width: 46px; height: 46px; border-radius: 50%; border: 1px solid rgba(212, 175, 55, 0.4); color: var(--dorado); font-size: 1.3rem; margin: 0 10px; transition: all 0.35s ease; text-decoration: none; background: rgba(212, 175, 55, 0.05); }
+        .social-icons a:hover { background: var(--gradient-oro); color: #000; border-color: transparent; transform: translateY(-4px) scale(1.08); box-shadow: 0 0 20px rgba(212, 175, 55, 0.5); }
+        .btn-whatsapp-flotante { position: fixed; bottom: 30px; right: 30px; width: 62px; height: 62px; background-color: #25d366; color: white; border-radius: 50%; text-align: center; font-size: 34px; box-shadow: 0 6px 20px rgba(0,0,0,0.6); z-index: 2000; display: flex; align-items: center; justify-content: center; text-decoration: none; transition: all 0.3s ease; border: 2px solid var(--dorado); }
+        .btn-whatsapp-flotante:hover { transform: scale(1.1) translateY(-3px); box-shadow: 0 0 25px #25d366; }
     </style>
 </head>
 <body>
@@ -376,13 +531,17 @@
     </div>
 
     <div class="top-bar">
-        💀 MOMENTOS MÁGICOS : PROMOCIONES DE DÍA DE MUERTOS EN EVENTOS Y RESTAURANTE 🕯️
+        🎄 <span>MAGIA DECEMBRINA :</span> AGENDA ABIERTA PARA POSADAS, CENAS NAVIDEÑAS Y EVENTOS DE FIN DE AÑO ✨
     </div>
 
-    <div class="fondo-animado"><div id="stars"></div><div id="stars2"></div><div id="stars3"></div></div>
+    <div class="fondo-animado" id="fondo-estrellas">
+        <div id="stars"></div>
+        <div id="stars2"></div>
+        <div id="stars3"></div>
+    </div>
 
     <nav class="navbar">
-        <div class="nav-logo">Finca Maldonado</div>
+        <div class="nav-logo"><i class="fas fa-holly-berry"></i> Finca Maldonado</div>
         <div class="hamburger" onclick="toggleMenu()">
             <i class="fas fa-bars"></i>
         </div>
@@ -410,8 +569,9 @@
             <div class="overlay"></div>
             <div class="hero-content reveal">
                 <img src="img/logo.jpg" alt="Finca Maldonado" class="logo-principal">
+                <div><span class="hero-badge"><i class="fas fa-sparkles"></i> Temporada de Gala</span></div>
                 <h1>Elegancia en cada detalle</h1>
-                <p style="margin-bottom: 30px; color: var(--gris-texto);">Experiencias exclusivas en el mejor entorno.</p>
+                <p style="margin-bottom: 35px; color: var(--gris-texto); font-size: 1.15rem; font-weight: 300; letter-spacing: 1px;">Experiencias exclusivas y momentos inolvidables en el mejor entorno.</p>
                 <a href="#salones" class="btn-dorado">Explorar Salones</a>
             </div>
         </header>
@@ -421,7 +581,7 @@
                 <div class="qs-texto">
                     <h2>Nuestra Historia</h2>
                     <p>Nacida en Cuautitlán, Finca Maldonado surgió con el propósito de crear un espacio donde la tradición mexicana y la elegancia contemporánea se unieran. Hoy, somos mucho más que un recinto de eventos; somos el escenario de tus mejores recuerdos.</p>
-                    <p>Ya sea celebrando una boda de ensueño bajo las estrellas, unos XV años inolvidables, o disfrutando de una tarde en nuestro exclusivo restaurante con platillos de alta cocina, nuestro compromiso es hacerte sentir en casa con un servicio impecable.</p>
+                    <p>Ya sea celebrando una boda de ensueño bajo las estrellas, unos XV años inolvidables, una posada espectacular o disfrutando de una tarde en nuestro exclusivo restaurante con platillos de alta cocina, nuestro compromiso es hacerte sentir en casa con un servicio impecable.</p>
                 </div>
                 <div class="qs-img"><img src="img/fondo.jpg" alt="Nosotros"></div>
             </div>
@@ -451,35 +611,50 @@
             </div>
         </section>
 
-        <!-- BANNER DE DÍA DE MUERTOS -->
-        <section class="banner-dia-muertos reveal" style="background: linear-gradient(135deg, var(--morado-muertos) 0%, #000000 50%, var(--cempasuchil) 100%); padding: 4px; text-align: center; margin: 60px auto 20px auto; max-width: 1100px; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.5);">
-            <div style="background: rgba(5,5,5,0.9); padding: 40px; border-radius: 12px; display: flex; flex-direction: column; align-items: center; justify-content: center; position: relative;">
-                
-                <h2 style="color: var(--cempasuchil); font-family: var(--fuente-titulo); font-size: 2.5rem; text-transform: uppercase; margin-bottom: 15px; text-shadow: 0 2px 10px rgba(0,0,0,0.8);">💀 Celebra la Vida en la Finca 🕯️</h2>
-                <p style="color: #c6c7cc; font-size: 1.1rem; margin-bottom: 25px; max-width: 800px; line-height: 1.6;">Aprovecha nuestras promociones exclusivas de temporada. Pan de muerto, folclore, banquete exquisito y un ambiente rodeado de cempasúchil para que tu evento sea verdaderamente inolvidable.</p>
-                
-                <!-- CALAVERITA LITERARIA -->
-                <div style="background: rgba(255, 117, 24, 0.05); border: 1px dashed var(--cempasuchil); padding: 25px; border-radius: 10px; margin-bottom: 30px; font-style: italic; max-width: 600px; box-shadow: inset 0 0 15px rgba(255, 117, 24, 0.1);">
-                    <h4 style="color: #fff; margin-bottom: 15px; font-family: var(--fuente-titulo); font-size: 1.2rem;">~ Calaverita de la Finca ~</h4>
-                    <p style="color: var(--dorado); margin: 0; line-height: 1.6;">
-                        Buscaba la Muerte un salón elegante,<br>
-                        para armar un festín con todo y banquete,<br>
-                        llegó a Finca Maldonado al instante,<br>
-                        ¡y se quedó a bailar hasta el copete!<br>
-                        <br>
-                        "Con estos platillos y esta atención",<br>
-                        gritó la Huesuda muy animada,<br>
-                        "me quedo en la Finca, qué gran reventón,<br>
-                        ¡aquí sí que hay fiesta de la buena y pesada!"
+        <!-- BANNER TEMPORADA NAVIDEÑA Y FIN DE AÑO -->
+        <section style="padding: 0 20px;">
+            <div class="banner-navidad reveal">
+                <div class="banner-navidad-inner">
+                    <span class="navidad-badge">✨ Temporada Decembrina 2026 ✨</span>
+                    <h2>🎄 Posadas, Navidad y Fin de Año 🥂</h2>
+                    <p class="banner-navidad-desc">
+                        Cierra el año celebrando a lo grande en Finca Maldonado. Contamos con paquetes exclusivos para posadas empresariales, cenas familiares y galas de fin de año con banquete de temporada, iluminación cálida y el ambiente más distinguido de Cuautitlán.
                     </p>
-                </div>
 
-                <a href="https://wa.me/5565796506?text=Hola,%20me%20interesan%20las%20promociones%20de%20Día%20de%20Muertos.%20💀🕯️" target="_blank" class="btn-dorado" style="border-color: var(--cempasuchil); background: rgba(255, 117, 24, 0.2); color: #fff; text-shadow: 0 1px 2px #000;"><i class="fab fa-whatsapp"></i> Cotizar Fiesta de Temporada</a>
+                    <div class="navidad-highlights">
+                        <div class="navidad-pill">
+                            <i class="fas fa-glass-cheers"></i>
+                            <h4>Posadas Corporativas</h4>
+                            <p>Audio, pista iluminada, DJ y brindis especial para celebrar los logros de tu equipo.</p>
+                        </div>
+                        <div class="navidad-pill">
+                            <i class="fas fa-utensils"></i>
+                            <h4>Menús Decembrinos</h4>
+                            <p>Platillos de alta cocina con el toque cálido y tradicional de las fiestas de invierno.</p>
+                        </div>
+                        <div class="navidad-pill">
+                            <i class="fas fa-star"></i>
+                            <h4>Ambiente Mágico</h4>
+                            <p>Instalaciones vestidas de gala para una velada inolvidable junto a tus seres queridos.</p>
+                        </div>
+                    </div>
+
+                    <div class="brindis-navideno">
+                        <p>
+                            "Que la magia de la Navidad ilumine cada brindis, y que los mejores recuerdos de este año se celebren en la calidez de nuestra mesa."
+                        </p>
+                    </div>
+
+                    <a href="https://wa.me/5565796506?text=Hola%20Finca%20Maldonado,%20me%20interesan%20los%20paquetes%20para%20Posadas%20y%20Eventos%20Navide%C3%B1os.%20%F0%9F%8E%84%F0%9F%A5%82" target="_blank" class="btn-dorado" style="background: linear-gradient(135deg, #8b0000 0%, #5a0812 100%); border-color: var(--dorado); color: #fff;">
+                        <i class="fab fa-whatsapp"></i> Cotizar Posada o Evento Navideño
+                    </a>
+                </div>
             </div>
         </section>
 
         <section id="salones" class="salones">
             <h2 class="reveal">Nuestros Espacios</h2>
+            <p class="salones-sub reveal">Escenarios diseñados para deslumbrar</p>
             <div class="grid-salones">
                 <div class="card-salon reveal" onclick="cotizarSalon('Salón Grande')">
                     <div class="img-container">
@@ -490,7 +665,7 @@
                     </div>
                     <div class="info-salon">
                         <h3>Salón Grande</h3>
-                        <p>Un espacio majestuoso para bodas inolvidables.</p>
+                        <p>Un espacio majestuoso para bodas y galas inolvidables.</p>
                         <button class="btn-seleccionar">COTIZAR AHORA</button>
                     </div>
                 </div>
@@ -503,7 +678,7 @@
                     </div>
                     <div class="info-salon">
                         <h3>Salón Chico</h3>
-                        <p>Perfecto para XV Años y eventos corporativos.</p>
+                        <p>Perfecto para XV Años, posadas y eventos corporativos.</p>
                         <button class="btn-seleccionar">COTIZAR AHORA</button>
                     </div>
                 </div>
@@ -516,7 +691,7 @@
                     </div>
                     <div class="info-salon">
                         <h3>Salón Baby</h3>
-                        <p>El lugar acogedor para eventos íntimos.</p>
+                        <p>El lugar acogedor y distinguido para celebraciones íntimas.</p>
                         <button class="btn-seleccionar">COTIZAR AHORA</button>
                     </div>
                 </div>
@@ -524,11 +699,12 @@
         </section>
 
         <section class="banners-temporada reveal">
-            <h2 style="color: var(--dorado); margin-bottom: 40px; font-size: 2.5rem;">Fechas Especiales</h2>
+            <h2 style="background: var(--gradient-oro); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 15px; font-size: 2.6rem; text-transform: uppercase;">Fechas Especiales</h2>
+            <p style="color: var(--gris-texto); letter-spacing: 2px; text-transform: uppercase; font-size: 0.9rem; margin-bottom: 45px;">Todo lo que necesitas para tu gran celebración</p>
             <div class="grid-banners">
                 <div class="banner-item bg-bodas" onclick="window.open('https://wa.me/5565796506?text=Hola%20Finca%20Maldonado,%20nos%20gustaría%20cotizar%20nuestra%20boda.%20¡Queremos%20un%20evento%20de%20ensueño!%20💍✨', '_blank')">
                     <div class="banner-content">
-                        <h3><i class="fas fa-rings"></i> Boda de Ensueño</h3>
+                        <h3><i class="fas fa-ring"></i> Boda de Ensueño</h3>
                         <p>Di 'sí, acepto' en un entorno mágico. Espacios bajo las estrellas y servicio impecable para tu gran día.</p>
                         <button class="btn-banner">Cotizar Boda</button>
                     </div>
@@ -542,7 +718,7 @@
                 </div>
                 <div class="banner-item bg-graduaciones" onclick="window.open('https://wa.me/5565796506?text=Hola,%20estamos%20buscando%20salón%20para%20nuestra%20Graduación%202026.%20🎓', '_blank')">
                     <div class="banner-content">
-                        <h3><i class="fas fa-graduation-cap"></i> Graduaciones 2026</h3>
+                        <h3><i class="fas fa-graduation-cap"></i> Graduaciones</h3>
                         <p>Cerramos ciclos a lo grande. Paquetes completos con menú, DJ y pista iluminada para tu generación.</p>
                         <button class="btn-banner">Ver Paquetes</button>
                     </div>
@@ -551,7 +727,7 @@
         </section>
 
         <section class="stage reveal">
-            <h2 class="title" style="font-family: var(--fuente-titulo); color: var(--dorado); font-size: 2.5rem; text-transform: uppercase; text-align: center; margin-bottom: 20px; position: relative; z-index: 10;">Recorrido 3D</h2>
+            <h2 class="title" style="font-family: var(--fuente-titulo); background: var(--gradient-oro); -webkit-background-clip: text; -webkit-text-fill-color: transparent; font-size: 2.5rem; text-transform: uppercase; text-align: center; margin-bottom: 20px; position: relative; z-index: 10;">Recorrido 3D</h2>
             <div class="container-3d">
                 <div class="ring">
                     <div class="img-3d" style="--r: 0deg;" onclick="abrirFoto(this)"><img src="img/salonchico.jpg" alt="chico"></div>
@@ -563,7 +739,7 @@
                     <div class="img-3d" style="--r: 308.4deg;" onclick="abrirFoto(this)"><img src="img/salongrande.jpg" alt="grande"></div>
                 </div>
             </div>
-            <p style="text-align: center; color: var(--dorado); font-size: 0.9rem; margin-top: 20px; position: relative; z-index: 10;"><i class="fas fa-search-plus"></i> Toque la imagen para ver detalles</p>
+            <p style="text-align: center; color: var(--dorado-light); font-size: 0.9rem; margin-top: 25px; position: relative; z-index: 10; letter-spacing: 1px;"><i class="fas fa-search-plus"></i> Toque cualquier fotografía para ampliar</p>
         </section>
 
         <div id="visor-lightbox" onclick="cerrarFoto()">
@@ -669,10 +845,11 @@
 
     <div id="vista-restaurante" class="vista-seccion">
         <div class="hero" style="height: 60vh; background-image: url('img/parrillada_mixta.jpg'); background-attachment: fixed;">
-            <div class="overlay" style="background: rgba(0,0,0,0.6);"></div>
+            <div class="overlay" style="background: radial-gradient(circle, rgba(0,0,0,0.45) 0%, rgba(0,0,0,0.85) 100%);"></div>
             <div class="hero-content reveal">
-                <h2 style="font-size: 3.5rem; color: var(--dorado); text-shadow: 0 5px 15px black; font-family: var(--fuente-titulo); text-transform: uppercase;">Cocina de la Finca</h2>
-                <p style="font-size: 1.2rem; color: #fff; letter-spacing: 2px;">Sabores auténticos en un entorno exclusivo</p>
+                <span class="hero-badge">Alta Gastronomía</span>
+                <h2 style="font-size: clamp(2.2rem, 5vw, 3.8rem); background: var(--gradient-oro); -webkit-background-clip: text; -webkit-text-fill-color: transparent; filter: drop-shadow(0 5px 15px black); font-family: var(--fuente-titulo); text-transform: uppercase;">Cocina de la Finca</h2>
+                <p style="font-size: 1.15rem; color: #fff; letter-spacing: 2px; font-weight: 300;">Sabores auténticos en un entorno exclusivo</p>
                 <div style="margin-top: 30px;">
                     <i class="fas fa-chevron-down" style="color: var(--dorado); font-size: 2rem; animation: flotar 2s infinite;"></i>
                 </div>
@@ -683,15 +860,13 @@
             @keyframes flotar { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(10px); } }
         </style>
 
-        
-
         <section class="quienes-somos reveal" style="background: transparent; border-bottom: none;">
             <div class="qs-grid">
                 <div class="qs-img"><img src="img/chefs.jpg" alt="Nuestros Chefs en Finca Maldonado"></div>
                 <div class="qs-texto">
                     <h2>Las Manos Detrás del Sabor</h2>
                     <p>En la cocina de Finca Maldonado, creemos que cada platillo debe contar una historia. Nuestro equipo de chefs trabaja en conjunto para fusionar la riqueza de la gastronomía tradicional con la elegancia de la alta cocina.</p>
-                    <p>Seleccionando diariamente los mejores ingredientes frescos de temporada, su dedicación y pasión por el fuego se reflejan en cada detalle, desde nuestros desayunos hasta los banquetes más exclusivos. Es un honor para nosotros llevar a tu mesa una experiencia que se quede en tu memoria.</p>
+                    <p>Seleccionando diariamente los mejores ingredientes frescos de temporada, su dedicación y pasión por el fuego se reflejan en cada detalle, desde nuestros desayunos hasta las cenas decembrinas y banquetes más exclusivos. Es un honor para nosotros llevar a tu mesa una experiencia que se quede en tu memoria.</p>
                 </div>
             </div>
         </section>
@@ -720,7 +895,7 @@
                 </div>
             </div>
             <div style="margin-top: 50px;">
-                <a href="https://wa.me/5565796506?text=Hola,%20quisiera%20hacer%20una%20reserva%20en%20el%20restaurante%20y%20aprovechar%20sus%20promociones.%20✨" target="_blank" class="btn-dorado" style="border-radius: 5px;">
+                <a href="https://wa.me/5565796506?text=Hola,%20quisiera%20hacer%20una%20reserva%20en%20el%20restaurante%20y%20aprovechar%20sus%20promociones.%20✨" target="_blank" class="btn-dorado">
                     <i class="fab fa-whatsapp"></i> Reservar y Aprovechar
                 </a>
             </div>
@@ -732,10 +907,10 @@
             <p class="nota-temporada">Nuestra cocina trabaja con ingredientes frescos de temporada. Contáctanos para consultar disponibilidad del día.</p>
             
             <div class="submenu-restaurante">
-                <button class="btn-menu activo" onclick="filtrarMenu('todos')">Todos</button>
-                <button class="btn-menu" onclick="filtrarMenu('desayuno')">Desayunos</button>
-                <button class="btn-menu" onclick="filtrarMenu('comida')">Comidas</button>
-                <button class="btn-menu" onclick="filtrarMenu('bebida')">Bebidas</button>
+                <button class="btn-menu activo" onclick="filtrarMenu('todos', this)">Todos</button>
+                <button class="btn-menu" onclick="filtrarMenu('desayuno', this)">Desayunos</button>
+                <button class="btn-menu" onclick="filtrarMenu('comida', this)">Comidas</button>
+                <button class="btn-menu" onclick="filtrarMenu('bebida', this)">Bebidas</button>
             </div>
 
             <div class="menu-grid" id="grid-menu-restaurante">
@@ -822,7 +997,7 @@
                 </div>
 
             </div>
-            <p style="text-align: center; color: var(--dorado); font-size: 0.9rem; margin-top: 20px;"><i class="fas fa-hand-pointer"></i> Toca las tarjetas para descubrir los ingredientes</p>
+            <p style="text-align: center; color: var(--dorado-light); font-size: 0.9rem; margin-top: 20px;"><i class="fas fa-hand-pointer"></i> Toca las tarjetas para descubrir los ingredientes</p>
             <div style="margin-top: 40px;">
                 <a href="https://wa.me/5565796506?text=Hola,%20me%20gustaría%20saber%20si%20tienen%20disponibilidad%20en%20el%20restaurante%20para%20probar%20su%20menú.%20🍽️" target="_blank" class="btn-dorado">Cotizar Reserva Especial</a>
             </div>
@@ -831,8 +1006,8 @@
 
     <div id="vista-resenas" class="vista-seccion">
         <section class="seccion-resenas-integrada reveal" style="min-height: 85vh; display: flex; flex-direction: column; justify-content: center;">
-            <h2 style="font-family: var(--fuente-titulo); color: var(--dorado); font-size: 2.5rem; text-transform: uppercase; margin-bottom: 10px;">Lo que dicen de nosotros</h2>
-            <p style="color: #c6c7cc; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 40px;">Experiencias reales de nuestros clientes</p>
+            <h2 style="font-family: var(--fuente-titulo); background: var(--gradient-oro); -webkit-background-clip: text; -webkit-text-fill-color: transparent; font-size: 2.6rem; text-transform: uppercase; margin-bottom: 10px;">Lo que dicen de nosotros</h2>
+            <p style="color: var(--gris-texto); letter-spacing: 2px; text-transform: uppercase; margin-bottom: 45px;">Experiencias reales de nuestros clientes</p>
             
             <div class="unique-client-carousel">
                 <div class="carousel-wrapper">
@@ -935,7 +1110,7 @@
             </div>
             
             <div>
-                <a href="https://www.google.com/search?q=finca+maldonado#lrd=0x85d1e2e42a988d8b:0x5f0a00df8281c5f,1" target="_blank" class="btn-dorado" style="margin-top: 30px; border-radius: 5px;">
+                <a href="https://www.google.com/search?q=finca+maldonado#lrd=0x85d1e2e42a988d8b:0x5f0a00df8281c5f,1" target="_blank" class="btn-dorado" style="margin-top: 35px;">
                     <i class="fab fa-google"></i> Ver más reseñas en Google
                 </a>
             </div>
@@ -943,11 +1118,12 @@
     </div>
 
     <section class="ubicacion-section reveal">
-        <h2 style="font-size: 2.5rem; color: #fff; margin-bottom: 20px;">Cómo Llegar</h2>
+        <h2>Cómo Llegar</h2>
+        <p style="color: var(--gris-texto); letter-spacing: 1.5px;">Te esperamos en el corazón de Cuautitlán</p>
         <div class="contenedor-mapa"><iframe width="100%" height="450" style="border:0" loading="lazy" allowfullscreen src="https://maps.google.com/maps?q=Finca+Maldonado+Cuautitlan+San+Blas&t=&z=15&ie=UTF8&iwloc=&output=embed"></iframe></div>
         <div class="datos-direccion">
-            <p><i class="fas fa-map-marker-alt" style="color:var(--dorado)"></i> C. 29 Mz. 5 Lt. 11, San Blas I, Cuautitlán</p>
-            <a href="https://www.google.com/maps?q=C.+29+Mz.+5+Lt.+11,+San+Blas+I,+Cuautitlán" target="_blank" class="btn-dorado" style="font-size: 0.8rem; padding: 10px 30px; margin-top: 20px; display:inline-block;"><i class="fas fa-location-arrow"></i> Abrir en GPS</a>
+            <p style="font-size: 1.05rem; color: var(--gris-texto);"><i class="fas fa-map-marker-alt" style="color:var(--dorado); margin-right: 6px;"></i> C. 29 Mz. 5 Lt. 11, San Blas I, Cuautitlán</p>
+            <a href="https://www.google.com/maps?q=C.+29+Mz.+5+Lt.+11,+San+Blas+I,+Cuautitlán" target="_blank" class="btn-dorado" style="font-size: 0.8rem; padding: 12px 32px; margin-top: 22px;"><i class="fas fa-location-arrow"></i> Abrir en GPS</a>
         </div>
     </section>
 
@@ -957,7 +1133,7 @@
             <a href="https://www.instagram.com/finca_maldonado_salon/" target="_blank"><i class="fab fa-instagram"></i></a>
             <a href="https://www.tiktok.com/@fincamaldonado" target="_blank"><i class="fab fa-tiktok"></i></a>
         </div>
-        <p>FINCA MALDONADO © 2026</p>
+        <p>FINCA MALDONADO © 2026 | TODOS LOS DERECHOS RESERVADOS</p>
     </footer>
 
     <script>
@@ -967,6 +1143,25 @@
             preloader.style.opacity = "0";
             setTimeout(function() { preloader.style.display = "none"; }, 500);
         });
+
+        // --- EFECTO DE DESTELLOS / COPOS NAVIDEÑOS ---
+        function crearDestellosNavidenos() {
+            const contenedor = document.getElementById('fondo-estrellas');
+            const simbolos = ['❄', '✦', '•', '✧'];
+            const cantidad = 22;
+
+            for (let i = 0; i < cantidad; i++) {
+                let copo = document.createElement('div');
+                copo.className = 'snowflake';
+                copo.innerText = simbolos[Math.floor(Math.random() * simbolos.length)];
+                copo.style.left = Math.random() * 100 + 'vw';
+                copo.style.fontSize = (Math.random() * 12 + 8) + 'px';
+                copo.style.animationDuration = (Math.random() * 12 + 10) + 's';
+                copo.style.animationDelay = (Math.random() * 10) + 's';
+                contenedor.appendChild(copo);
+            }
+        }
+        crearDestellosNavidenos();
 
         // --- MENU ---
         function toggleMenu() {
@@ -981,14 +1176,14 @@
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
-     // --- GALERIA SALONES ---
+        // --- GALERIA SALONES ---
         const fotosSalones = {
             'grande': [
                 'img/salongrande.jpg', 
                 'img/salongrande2.jpg', 
                 'img/salongrande3.jpg', 
                 'img/salongrande4.jpg', 
-                'img/salongrande5.jpg', 
+                'img/salongrande5.jpg'
             ],
             'chico': [
                 'img/salonchico.jpg', 
@@ -1041,11 +1236,12 @@ Quisiera saber disponibilidad y precios para un evento. ¡Gracias! ✨`;
             if (!estaActiva) { elemento.classList.add('activa'); }
         }
 
-        function filtrarMenu(categoria) {
+        function filtrarMenu(categoria, botonClickeado) {
             const tarjetas = document.querySelectorAll('.tarjeta-interactiva');
             const botones = document.querySelectorAll('.btn-menu');
             botones.forEach(btn => btn.classList.remove('activo'));
-            event.target.classList.add('activo');
+            if (botonClickeado) { botonClickeado.classList.add('activo'); }
+            
             tarjetas.forEach(tarjeta => {
                 if (categoria === 'todos' || tarjeta.classList.contains('categoria-' + categoria)) {
                     tarjeta.style.display = 'block';
@@ -1092,13 +1288,13 @@ Quisiera saber disponibilidad y precios para un evento. ¡Gracias! ✨`;
         window.addEventListener("scroll", reveal); 
         reveal();
 
-       const imagenesPortada = [
-    'img/salongrande.jpg', 
-    'img/salonchico.jpg', 
-    'img/salonbaby.jpg',
-    'img/salongrande2.jpg',
-    'img/salonbaby2.jpg'
-];
+        const imagenesPortada = [
+            'img/salongrande.jpg', 
+            'img/salonchico.jpg', 
+            'img/salonbaby.jpg',
+            'img/salongrande2.jpg',
+            'img/salonbaby2.jpg'
+        ];
         function cambiarPortadaAleatoria() { 
             const hero = document.getElementById('hero-principal'); 
             if(hero) { 
