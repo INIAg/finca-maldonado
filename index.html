@@ -1,17 +1,54 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es-MX">
 <head>
-    <meta name="description" content="Salón Finca Maldonado: El lugar ideal para bodas, XV años, posadas y eventos corporativos. Celebra con elegancia y un servicio exclusivo.">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#050507">
     <title>Salón Finca Maldonado | Elegancia para tus Eventos</title>
-    
+    <meta name="description" content="Salón Finca Maldonado en Cuautitlán: el lugar ideal para bodas, XV años, posadas, graduaciones y eventos corporativos. Celebra con elegancia y un servicio exclusivo.">
+
+    <!-- Open Graph / Twitter -->
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="es_MX">
+    <meta property="og:site_name" content="Finca Maldonado">
     <meta property="og:title" content="Finca Maldonado | Eventos Exclusivos">
+    <meta property="og:description" content="Bodas, XV años, posadas, graduaciones y eventos corporativos en Cuautitlán. Cotiza tu fecha por WhatsApp.">
+    <!-- IMPORTANTE: cuando tengas dominio, cambia estas dos líneas por URLs absolutas (https://tudominio.com/...) -->
     <meta property="og:image" content="img/salon.jpg">
+    <!-- <meta property="og:url" content="https://tudominio.com/"> -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Finca Maldonado | Eventos Exclusivos">
+    <meta name="twitter:description" content="Bodas, XV años, posadas, graduaciones y eventos corporativos en Cuautitlán.">
     <link rel="icon" type="image/jpeg" href="img/logo.jpg">
 
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <!-- Datos estructurados para Google (búsqueda local) -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": ["EventVenue", "Restaurant"],
+        "name": "Finca Maldonado",
+        "description": "Salón de eventos y restaurante en Cuautitlán para bodas, XV años, posadas, graduaciones y eventos corporativos.",
+        "telephone": "+525565796506",
+        "maximumAttendeeCapacity": 400,
+        "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "C. 29 Mz. 5 Lt. 11, San Blas I",
+            "addressLocality": "Cuautitlán",
+            "addressRegion": "Estado de México",
+            "addressCountry": "MX"
+        },
+        "sameAs": [
+            "https://www.facebook.com/fincamaldonad",
+            "https://www.instagram.com/finca_maldonado_salon/",
+            "https://www.tiktok.com/@fincamaldonado"
+        ]
+    }
+    </script>
 
     <style>
         /* --- VARIABLES --- */
@@ -27,7 +64,7 @@
             --fuente-texto: 'Montserrat', sans-serif;
             --radius: 16px;
             --shadow: 0 12px 35px rgba(0, 0, 0, 0.7), 0 0 20px rgba(212, 175, 55, 0.15);
-            
+
             /* Paleta Navideña Elegante */
             --rojo-navidad: #8b0000;
             --rojo-vino: #5a0812;
@@ -49,11 +86,17 @@
 
         h1, h2, h3, h4 { font-family: var(--fuente-titulo); letter-spacing: 2px; }
 
+        /* Foco visible para teclado */
+        :focus-visible { outline: 2px solid var(--dorado-light); outline-offset: 3px; }
+
+        /* Evita que los títulos queden tapados por la barra fija al usar anclas */
+        section[id], header[id] { scroll-margin-top: 135px; }
+
         /* --- FONDO DE ESTRELLAS Y NIEVE DORADA --- */
-        .fondo-animado { 
-            position: fixed; top: 0; left: 0; width: 100%; height: 100%; 
-            background: radial-gradient(ellipse at bottom, #151013 0%, #050507 100%); 
-            z-index: -10; overflow: hidden; 
+        .fondo-animado {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: radial-gradient(ellipse at bottom, #151013 0%, #050507 100%);
+            z-index: -10; overflow: hidden;
         }
         #stars, #stars2, #stars3 { width: 1px; height: 1px; background: transparent; animation: animStar 50s linear infinite; box-shadow: 501px 811px #fff, 100px 200px #f3e5ab, 900px 100px #fff, 1200px 300px #D4AF37, 1500px 600px #fff; }
         #stars2 { width: 2px; height: 2px; animation: animStar 100s linear infinite; box-shadow: 300px 400px #f3e5ab, 600px 900px #fff, 100px 800px #D4AF37; }
@@ -77,6 +120,7 @@
             85% { opacity: 0.7; }
             100% { transform: translateY(105vh) translateX(35px) rotate(360deg); opacity: 0; }
         }
+        @keyframes flotar { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(10px); } }
 
         /* --- PRELOADER --- */
         #preloader { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: #050507; z-index: 9999; display: flex; justify-content: center; align-items: center; transition: opacity 0.5s ease; }
@@ -86,6 +130,11 @@
         /* --- SCROLL REVEAL --- */
         .reveal { opacity: 0; transform: translateY(40px); transition: all 0.9s cubic-bezier(0.25, 0.8, 0.25, 1); }
         .reveal.active { opacity: 1; transform: translateY(0); }
+
+        /* --- TÍTULOS EN ORO (con color de respaldo) --- */
+        .titulo-oro { background: var(--gradient-oro); -webkit-background-clip: text; background-clip: text; color: var(--dorado); -webkit-text-fill-color: transparent; }
+        .titulo-seccion { font-size: 2.6rem; text-transform: uppercase; margin-bottom: 15px; }
+        .subtitulo-seccion { color: var(--gris-texto); letter-spacing: 2px; text-transform: uppercase; font-size: 0.9rem; margin-bottom: 45px; }
 
         /* --- TOP BAR NAVIDEÑA --- */
         .top-bar {
@@ -101,6 +150,7 @@
             border-bottom: 1px solid rgba(212, 175, 55, 0.4);
             text-align: center; padding: 0 15px; text-shadow: 0 2px 4px rgba(0,0,0,0.8);
         }
+        .top-bar.normal { background: linear-gradient(90deg, #0a0a0d, #2a220a, #0a0a0d); animation: none; }
         .top-bar span { color: var(--dorado-light); font-weight: 700; margin: 0 6px; }
         @keyframes gradienteNavidad {
             0% { background-position: 0% 50%; }
@@ -109,18 +159,18 @@
         }
 
         /* --- NAVBAR --- */
-        .navbar { 
-            position: fixed; top: 40px; left: 0; width: 100%; height: 85px; 
-            background-color: rgba(8, 8, 10, 0.88); 
+        .navbar {
+            position: fixed; top: 40px; left: 0; width: 100%; height: 85px;
+            background-color: rgba(8, 8, 10, 0.88);
             backdrop-filter: blur(15px);
             -webkit-backdrop-filter: blur(15px);
-            border-bottom: 1px solid rgba(212, 175, 55, 0.45); 
-            display: flex; justify-content: space-between; align-items: center; 
-            padding: 0 6%; z-index: 1000; 
-            box-shadow: 0 8px 30px rgba(0,0,0,0.75); 
+            border-bottom: 1px solid rgba(212, 175, 55, 0.45);
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 0 6%; z-index: 1000;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.75);
         }
-        .nav-logo { 
-            font-family: var(--fuente-titulo); 
+        .nav-logo {
+            font-family: var(--fuente-titulo);
             background: var(--gradient-oro);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
@@ -128,29 +178,29 @@
             display: flex; align-items: center; gap: 10px;
         }
         .nav-logo i { -webkit-text-fill-color: var(--dorado); font-size: 1.1rem; filter: drop-shadow(0 0 5px rgba(212,175,55,0.5)); }
-        .hamburger { display: none; font-size: 1.8rem; color: var(--dorado); cursor: pointer; transition: 0.3s; }
+        .hamburger { display: none; background: none; border: none; font-size: 1.8rem; color: var(--dorado); cursor: pointer; transition: 0.3s; padding: 6px 10px; }
         .hamburger:hover { transform: scale(1.1); color: var(--dorado-light); }
         .nav-menu { display: flex; gap: 18px; transition: 0.3s; }
         @media (max-width: 768px) {
-            .hamburger { display: block; } 
-            .nav-menu { position: fixed; top: 125px; left: -100%; width: 100%; height: calc(100vh - 125px); background-color: rgba(5, 5, 7, 0.98); backdrop-filter: blur(20px); flex-direction: column; align-items: center; justify-content: center; gap: 35px; transition: 0.4s cubic-bezier(0.4, 0, 0.2, 1); border-top: 1px solid rgba(212, 175, 55, 0.2); }
-            .nav-menu.active { left: 0; }
+            .hamburger { display: block; }
+            .nav-menu { position: fixed; top: 125px; left: -100%; width: 100%; height: calc(100vh - 125px); background-color: rgba(5, 5, 7, 0.98); backdrop-filter: blur(20px); flex-direction: column; align-items: center; justify-content: center; gap: 35px; transition: left 0.4s cubic-bezier(0.4, 0, 0.2, 1), visibility 0s linear 0.4s; border-top: 1px solid rgba(212, 175, 55, 0.2); visibility: hidden; }
+            .nav-menu.active { left: 0; visibility: visible; transition: left 0.4s cubic-bezier(0.4, 0, 0.2, 1), visibility 0s; }
             .top-bar { font-size: 0.68rem; letter-spacing: 0.8px; }
         }
 
         /* --- BOTONES STAR (NAVEGACIÓN) --- */
-        .btn-star { 
-            position: relative; padding: 10px 26px; background: rgba(255, 255, 255, 0.02); 
-            font-size: 13px; font-weight: 600; color: var(--dorado); 
-            border: 1.5px solid rgba(212, 175, 55, 0.6); border-radius: 30px; 
-            transition: all 0.35s ease; cursor: pointer; 
-            font-family: var(--fuente-texto); text-transform: uppercase; 
-            letter-spacing: 1.5px; overflow: hidden; 
+        .btn-star {
+            position: relative; padding: 10px 26px; background: rgba(255, 255, 255, 0.02);
+            font-size: 13px; font-weight: 600; color: var(--dorado);
+            border: 1.5px solid rgba(212, 175, 55, 0.6); border-radius: 30px;
+            transition: all 0.35s ease; cursor: pointer;
+            font-family: var(--fuente-texto); text-transform: uppercase;
+            letter-spacing: 1.5px; overflow: hidden;
         }
-        .btn-star:hover, .btn-star.activo { 
-            background: var(--gradient-oro); color: #000; 
+        .btn-star:hover, .btn-star.activo {
+            background: var(--gradient-oro); color: #000;
             border-color: transparent;
-            box-shadow: 0 0 25px rgba(212, 175, 55, 0.45); 
+            box-shadow: 0 0 25px rgba(212, 175, 55, 0.45);
             transform: translateY(-2px);
         }
         .btn-star svg { fill: var(--dorado); }
@@ -164,14 +214,18 @@
 
         /* --- HERO --- */
         .hero { height: calc(100vh - 125px); background-size: cover; background-position: center; position: relative; display: flex; align-items: center; justify-content: center; text-align: center; transition: background-image 1.2s ease-in-out; }
+        #hero-principal { background-image: url('img/salongrande.jpg'); }
+        .hero-restaurante { height: 60vh; background-image: url('img/parrillada_mixta.jpg'); }
         .overlay { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: radial-gradient(circle, rgba(5,5,7,0.35) 0%, rgba(5,5,7,0.88) 100%); }
         .hero-content { position: relative; z-index: 2; padding: 30px 20px; max-width: 850px; }
         .logo-principal { width: 175px; margin-bottom: 25px; border-radius: 50%; border: 2px solid rgba(212, 175, 55, 0.5); padding: 5px; background: rgba(0,0,0,0.5); filter: drop-shadow(0 0 20px rgba(212, 175, 55, 0.35)); transition: transform 0.5s ease; }
         .logo-principal:hover { transform: scale(1.05); }
         .hero-badge { display: inline-block; padding: 6px 18px; border: 1px solid rgba(212, 175, 55, 0.4); border-radius: 50px; background: rgba(0,0,0,0.55); color: var(--dorado-light); font-size: 0.8rem; letter-spacing: 3px; text-transform: uppercase; margin-bottom: 18px; backdrop-filter: blur(5px); }
         .hero h1 { font-size: clamp(2.2rem, 5.5vw, 4.2rem); margin-bottom: 18px; text-transform: uppercase; background: var(--gradient-oro); -webkit-background-clip: text; -webkit-text-fill-color: transparent; font-weight: 700; filter: drop-shadow(0 4px 12px rgba(0,0,0,0.8)); }
-        
-        /* --- QUIENES SOMOS Y CHEFS --- */
+        .hero-sub { margin-bottom: 35px; color: var(--gris-texto); font-size: 1.15rem; font-weight: 300; letter-spacing: 1px; }
+        .hero-restaurante h2 { font-size: clamp(2.2rem, 5vw, 3.8rem); filter: drop-shadow(0 5px 15px black); text-transform: uppercase; }
+
+        /* --- QUIENES SOMOS --- */
         .quienes-somos { padding: 100px 20px; background: linear-gradient(180deg, rgba(10, 10, 12, 0.9) 0%, rgba(15, 12, 14, 0.85) 100%); border-bottom: 1px solid rgba(212, 175, 55, 0.15); }
         .qs-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; max-width: 1150px; margin: 0 auto; align-items: center; }
         .qs-texto h2 { background: var(--gradient-oro); -webkit-background-clip: text; -webkit-text-fill-color: transparent; font-size: 2.6rem; margin-bottom: 25px; position: relative; display: inline-block; }
@@ -180,37 +234,42 @@
         .qs-img { position: relative; border: 1px solid rgba(212, 175, 55, 0.5); padding: 12px; border-radius: 12px; background: rgba(212, 175, 55, 0.03); box-shadow: var(--shadow); }
         .qs-img img { width: 100%; border-radius: 6px; display: block; filter: brightness(0.95) contrast(1.05); transition: 0.6s ease; }
         .qs-img:hover img { filter: brightness(1.05) contrast(1.08); transform: scale(1.015); }
+        /* Versión de una sola columna (sección de chefs sin foto) */
+        .qs-solo { grid-template-columns: 1fr; max-width: 820px; text-align: center; }
+        .qs-solo .qs-texto h2::after { left: 50%; transform: translateX(-50%); }
         @media (max-width: 768px) { .qs-grid { grid-template-columns: 1fr; gap: 40px; } }
 
         /* --- BOTONES DORADOS --- */
-        .btn-dorado { 
+        .btn-dorado {
             position: relative;
-            padding: 15px 42px; 
-            border: 1px solid var(--dorado); 
-            color: var(--dorado-light); 
-            text-decoration: none; 
-            text-transform: uppercase; 
-            font-weight: 600; 
+            padding: 15px 42px;
+            border: 1px solid var(--dorado);
+            color: var(--dorado-light);
+            text-decoration: none;
+            text-transform: uppercase;
+            font-weight: 600;
             font-size: 0.9rem;
-            letter-spacing: 2.5px; 
+            font-family: var(--fuente-texto);
+            letter-spacing: 2.5px;
             border-radius: 50px;
-            transition: all 0.4s ease; 
-            background: rgba(15, 12, 10, 0.65); 
-            cursor: pointer; 
-            display: inline-block; 
-            backdrop-filter: blur(8px); 
+            transition: all 0.4s ease;
+            background: rgba(15, 12, 10, 0.65);
+            cursor: pointer;
+            display: inline-block;
+            backdrop-filter: blur(8px);
             overflow: hidden;
             box-shadow: 0 5px 20px rgba(0,0,0,0.4);
         }
-        .btn-dorado:hover { 
-            background: var(--gradient-oro); 
-            color: #000; 
+        .btn-dorado:hover {
+            background: var(--gradient-oro);
+            color: #000;
             border-color: transparent;
-            box-shadow: 0 0 25px rgba(212, 175, 55, 0.55); 
-            transform: translateY(-3px); 
+            box-shadow: 0 0 25px rgba(212, 175, 55, 0.55);
+            transform: translateY(-3px);
         }
+        .btn-navidad { background: linear-gradient(135deg, #8b0000 0%, #5a0812 100%); color: #fff; }
 
-        /* --- BANNER TEMPORADA NAVIDEÑA (REEMPLAZA DÍA DE MUERTOS) --- */
+        /* --- BANNER TEMPORADA NAVIDEÑA --- */
         .banner-navidad {
             background: linear-gradient(135deg, var(--dorado) 0%, var(--rojo-navidad) 50%, var(--dorado) 100%);
             padding: 2px;
@@ -281,21 +340,9 @@
             transform: translateY(-5px);
             background: rgba(212, 175, 55, 0.07);
         }
-        .navidad-pill i {
-            font-size: 1.8rem;
-            color: var(--dorado);
-            margin-bottom: 10px;
-        }
-        .navidad-pill h4 {
-            color: var(--blanco);
-            font-size: 1rem;
-            margin-bottom: 6px;
-        }
-        .navidad-pill p {
-            color: var(--gris-texto);
-            font-size: 0.85rem;
-            font-weight: 300;
-        }
+        .navidad-pill i { font-size: 1.8rem; color: var(--dorado); margin-bottom: 10px; }
+        .navidad-pill h4 { color: var(--blanco); font-size: 1rem; margin-bottom: 6px; }
+        .navidad-pill p { color: var(--gris-texto); font-size: 0.85rem; font-weight: 300; }
         .brindis-navideno {
             background: rgba(139, 0, 0, 0.15);
             border: 1px dashed rgba(212, 175, 55, 0.5);
@@ -306,87 +353,86 @@
             font-style: italic;
             box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.5);
         }
-        .brindis-navideno p {
-            color: var(--dorado-light);
-            font-size: 1rem;
-            line-height: 1.7;
-        }
+        .brindis-navideno p { color: var(--dorado-light); font-size: 1rem; line-height: 1.7; }
 
         /* --- SALONES --- */
         .salones { padding: 100px 20px; text-align: center; }
         .salones > h2 { font-size: 2.8rem; background: var(--gradient-oro); -webkit-background-clip: text; -webkit-text-fill-color: transparent; text-transform: uppercase; margin-bottom: 15px; }
         .salones-sub { color: var(--gris-texto); letter-spacing: 2px; text-transform: uppercase; font-size: 0.95rem; margin-bottom: 55px; }
-        .grid-salones { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 40px; max-width: 1200px; margin: 0 auto; }
-        .card-salon { 
-            background: rgba(16, 16, 20, 0.9); 
-            border: 1px solid rgba(212, 175, 55, 0.2); 
-            overflow: hidden; transition: all 0.5s cubic-bezier(0.25, 0.8, 0.25, 1); 
-            position: relative; border-radius: 18px; 
+        .grid-salones { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: 40px; max-width: 1200px; margin: 0 auto; }
+        .card-salon {
+            background: rgba(16, 16, 20, 0.9);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            overflow: hidden; transition: all 0.5s cubic-bezier(0.25, 0.8, 0.25, 1);
+            position: relative; border-radius: 18px;
             box-shadow: 0 10px 30px rgba(0,0,0,0.6);
             cursor: pointer;
         }
         .card-salon:hover { transform: translateY(-12px); border-color: var(--dorado); box-shadow: 0 18px 40px rgba(0,0,0,0.8), 0 0 25px rgba(212, 175, 55, 0.2); }
-        .img-container { position: relative; height: 290px; overflow: hidden; }
+        .img-container { position: relative; height: 290px; overflow: hidden; background: #0c0c10; }
         .img-container img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.7s ease; }
         .card-salon:hover .img-container img { transform: scale(1.08); }
-        .flecha-galeria { position: absolute; top: 50%; transform: translateY(-50%); background: rgba(0,0,0,0.65); backdrop-filter: blur(4px); color: var(--dorado); width: 42px; height: 42px; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; z-index: 10; font-size: 1.1rem; border: 1px solid rgba(212, 175, 55, 0.6); transition: 0.3s; user-select: none; }
+        .flecha-galeria { position: absolute; top: 50%; transform: translateY(-50%); background: rgba(0,0,0,0.65); backdrop-filter: blur(4px); color: var(--dorado); width: 42px; height: 42px; padding: 0; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; z-index: 10; font-size: 1.1rem; font-family: inherit; border: 1px solid rgba(212, 175, 55, 0.6); transition: 0.3s; user-select: none; }
         .flecha-galeria:hover { background: var(--dorado); color: black; transform: translateY(-50%) scale(1.1); }
         .flecha-galeria.izquierda { left: 12px; }
         .flecha-galeria.derecha { right: 12px; }
-        .capacidad { position: absolute; bottom: 15px; left: 15px; background: var(--gradient-oro); color: black; padding: 6px 16px; font-weight: 700; font-size: 0.75rem; border-radius: 30px; text-transform: uppercase; letter-spacing: 1px; pointer-events: none; box-shadow: 0 4px 12px rgba(0,0,0,0.5); }
+        .capacidad { position: absolute; bottom: 15px; left: 15px; background: var(--gradient-oro); color: black; padding: 6px 16px; font-weight: 700; font-size: 0.75rem; border-radius: 30px; text-transform: uppercase; letter-spacing: 1px; pointer-events: none; box-shadow: 0 4px 12px rgba(0,0,0,0.5); z-index: 5; }
+        .puntos-galeria { position: absolute; bottom: 22px; right: 18px; display: flex; gap: 6px; z-index: 5; pointer-events: none; }
+        .puntos-galeria span { width: 8px; height: 8px; border-radius: 50%; background: rgba(255,255,255,0.45); transition: 0.3s; }
+        .puntos-galeria span.on { background: var(--dorado); transform: scale(1.3); box-shadow: 0 0 8px rgba(212,175,55,0.8); }
         .info-salon { padding: 32px; text-align: left; }
         .info-salon h3 { color: var(--dorado-light); font-size: 1.5rem; margin-bottom: 10px; }
         .info-salon p { color: var(--gris-texto); font-size: 0.95rem; margin-bottom: 22px; font-weight: 300; }
-        .btn-seleccionar { background: transparent; border: 1px solid rgba(212, 175, 55, 0.5); color: var(--dorado-light); padding: 11px 28px; border-radius: 30px; cursor: pointer; transition: 0.3s; text-transform: uppercase; font-size: 0.8rem; font-weight: 600; letter-spacing: 1.5px; }
+        .btn-seleccionar { background: transparent; border: 1px solid rgba(212, 175, 55, 0.5); color: var(--dorado-light); padding: 11px 28px; border-radius: 30px; cursor: pointer; transition: 0.3s; text-transform: uppercase; font-size: 0.8rem; font-weight: 600; letter-spacing: 1.5px; font-family: var(--fuente-texto); }
         .card-salon:hover .btn-seleccionar { background: var(--gradient-oro); border-color: transparent; color: #000; box-shadow: 0 0 15px rgba(212, 175, 55, 0.4); }
 
-        /* --- BANNERS FECHAS ESPECIALES (BORDES RENOVADOS EN ORO Y CARMESÍ) --- */
+        /* --- BANNERS FECHAS ESPECIALES --- */
         .banners-temporada { padding: 90px 20px; text-align: center; background: rgba(8, 8, 10, 0.9); border-top: 1px solid rgba(212, 175, 55, 0.2); border-bottom: 1px solid rgba(212, 175, 55, 0.2); }
-        .grid-banners { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 30px; max-width: 1200px; margin: 0 auto; }
-        
-        .banner-item { 
-            position: relative; border-radius: 18px; overflow: hidden; 
-            border: 2px solid rgba(212, 175, 55, 0.55); 
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7), 0 0 15px rgba(212, 175, 55, 0.15); 
-            transition: all 0.45s ease; padding: 45px 25px; 
-            display: flex; flex-direction: column; justify-content: center; align-items: center; 
-            cursor: pointer; min-height: 280px; background-size: cover; background-position: center; 
+        .grid-banners { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(310px, 100%), 1fr)); gap: 30px; max-width: 1200px; margin: 0 auto; }
+
+        .banner-item {
+            position: relative; border-radius: 18px; overflow: hidden;
+            border: 2px solid rgba(212, 175, 55, 0.55);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7), 0 0 15px rgba(212, 175, 55, 0.15);
+            transition: all 0.45s ease; padding: 45px 25px;
+            display: flex; flex-direction: column; justify-content: center; align-items: center;
+            cursor: pointer; min-height: 280px; background-size: cover; background-position: center;
         }
-        .banner-item::after { 
-            content: ''; position: absolute; top: 8px; left: 8px; right: 8px; bottom: 8px; 
-            border: 1px solid rgba(243, 229, 171, 0.35); border-radius: 12px; 
+        .banner-item::after {
+            content: ''; position: absolute; top: 8px; left: 8px; right: 8px; bottom: 8px;
+            border: 1px solid rgba(243, 229, 171, 0.35); border-radius: 12px;
             pointer-events: none; z-index: 3; transition: 0.4s ease;
         }
-        .banner-item::before { 
-            content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%; 
-            background: linear-gradient(135deg, rgba(5, 5, 7, 0.88), rgba(45, 8, 14, 0.72)); 
-            z-index: 1; transition: 0.4s; 
+        .banner-item::before {
+            content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(135deg, rgba(5, 5, 7, 0.88), rgba(45, 8, 14, 0.72));
+            z-index: 1; transition: 0.4s;
         }
-        .banner-item:hover { 
-            transform: translateY(-10px); 
-            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.85), 0 0 25px rgba(212, 175, 55, 0.45); 
-            border-color: var(--dorado-light); 
+        .banner-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.85), 0 0 25px rgba(212, 175, 55, 0.45);
+            border-color: var(--dorado-light);
         }
         .banner-item:hover::after { border-color: var(--dorado); }
         .banner-item:hover::before { background: linear-gradient(135deg, rgba(5, 5, 7, 0.75), rgba(75, 10, 20, 0.6)); }
         .banner-content { position: relative; z-index: 2; pointer-events: none; }
         .banner-content h3 { color: var(--dorado-light); font-size: 1.7rem; margin-bottom: 12px; text-transform: uppercase; font-family: var(--fuente-titulo); text-shadow: 0 2px 8px #000; }
         .banner-content p { color: #f0f0f0; font-size: 0.98rem; margin-bottom: 25px; line-height: 1.5; text-shadow: 0 2px 6px #000; font-weight: 300; }
-        .btn-banner { display: inline-block; padding: 11px 30px; background: rgba(0,0,0,0.65); border: 1px solid var(--dorado); color: var(--dorado-light); text-transform: uppercase; font-size: 0.82rem; font-weight: 600; letter-spacing: 1.5px; border-radius: 30px; transition: 0.3s; backdrop-filter: blur(5px); pointer-events: auto; cursor: pointer; }
+        .btn-banner { display: inline-block; padding: 11px 30px; background: rgba(0,0,0,0.65); border: 1px solid var(--dorado); color: var(--dorado-light); text-transform: uppercase; font-size: 0.82rem; font-weight: 600; letter-spacing: 1.5px; border-radius: 30px; transition: 0.3s; backdrop-filter: blur(5px); pointer-events: auto; cursor: pointer; font-family: var(--fuente-texto); }
         .btn-banner:hover { background: var(--gradient-oro); color: black; border-color: transparent; box-shadow: 0 0 18px rgba(212, 175, 55, 0.5); }
-       
+
         .bg-bodas { background-image: url('img/salongrande.jpg'); }
         .bg-xv { background-image: url('img/salonchico.jpg'); }
         .bg-graduaciones { background-image: url('img/salonbaby.jpg'); }
 
-        /* --- SECCIÓN SERVICIOS (FEATURES) --- */
+        /* --- SECCIÓN SERVICIOS --- */
         .section-features { position: relative; display: flex; justify-content: center; align-items: center; padding: 100px 20px; background: transparent; overflow: hidden; }
         .section-features .container { width: 100%; max-width: 1200px; margin: auto; text-align: center; position: relative; z-index: 2; }
         .section-features .title { font-size: 2.8rem; font-family: var(--fuente-titulo); font-weight: 700; margin-bottom: 20px; background: var(--gradient-oro); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; text-transform: uppercase; position: relative; }
         .section-features .title::after { content: ''; position: absolute; bottom: -10px; left: 50%; transform: translateX(-50%); width: 90px; height: 3px; background: var(--gradient-oro); border-radius: 2px; }
         .section-features .subtitle { font-size: 1.05rem; color: var(--gris-texto); margin-bottom: 55px; letter-spacing: 2.5px; text-transform: uppercase; }
-        .section-features .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 32px; }
-        .section-features .feature { background: rgba(16, 16, 22, 0.65); backdrop-filter: blur(12px); border: 1px solid rgba(212, 175, 55, 0.22); border-radius: 22px; padding: 45px 32px; text-align: center; transition: all 0.4s ease; position: relative; overflow: hidden; cursor: pointer; box-shadow: 0 10px 25px rgba(0,0,0,0.4); }
+        .section-features .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 32px; }
+        .section-features .feature { background: rgba(16, 16, 22, 0.65); backdrop-filter: blur(12px); border: 1px solid rgba(212, 175, 55, 0.22); border-radius: 22px; padding: 45px 32px; text-align: center; transition: all 0.4s ease; position: relative; overflow: hidden; box-shadow: 0 10px 25px rgba(0,0,0,0.4); }
         .section-features .feature::before { content: ''; position: absolute; top: 0; left: -100%; width: 100%; height: 100%; background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.1), transparent); transition: left 0.6s ease; }
         .section-features .feature:hover { transform: translateY(-10px); background: rgba(20, 20, 28, 0.9); border-color: rgba(212, 175, 55, 0.65); box-shadow: 0 15px 35px rgba(0,0,0,0.8), 0 0 20px rgba(212, 175, 55, 0.15); }
         .section-features .feature:hover::before { left: 100%; }
@@ -395,29 +441,30 @@
         .section-features .feature h3 { font-size: 1.45rem; font-family: var(--fuente-titulo); color: var(--blanco); margin-bottom: 14px; }
         .section-features .feature p { font-size: 0.98rem; color: var(--gris-texto); line-height: 1.7; font-weight: 300; }
 
-        /* --- CARRUSEL ANILLO 3D INTERACTIVO --- */
+        /* --- CARRUSEL ANILLO 3D --- */
         .stage { width: 100%; height: 620px; overflow: hidden; background: radial-gradient(circle, rgba(20, 15, 18, 0.85) 0%, rgba(5, 5, 7, 0.95) 100%); position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; padding-top: 50px; border-bottom: 1px solid rgba(212, 175, 55, 0.15); }
         .container-3d { --z: 350px; perspective: 2000px; width: 250px; height: 350px; position: relative; top: 5%; }
         .ring { width: 100%; height: 100%; transform-style: preserve-3d; animation: rotarAnillo 28s linear infinite; }
-        .ring:hover { animation-play-state: paused; }
+        .ring:hover, .ring:focus-within { animation-play-state: paused; }
         .img-3d { position: absolute; width: 100%; height: 100%; transform-style: preserve-3d; user-select: none; cursor: pointer; transition: transform 0.3s; transform: rotateY(var(--r)) translateZ(var(--z)); }
         .img-3d img { width: 100%; height: 100%; object-fit: cover; border-radius: 12px; border: 2px solid var(--dorado); box-shadow: 0 0 25px rgba(0,0,0,0.85); transition: 0.3s; }
-        .img-3d:hover img { border-color: #fff; box-shadow: 0 0 35px rgba(212, 175, 55, 0.65); }
+        .img-3d:hover img, .img-3d:focus-visible img { border-color: #fff; box-shadow: 0 0 35px rgba(212, 175, 55, 0.65); }
         @keyframes rotarAnillo { 0% { transform: rotateY(0deg); } 100% { transform: rotateY(360deg); } }
-        @media (max-width: 768px) { .stage { height: 420px; padding-top: 20px; } .container-3d { --z: 150px; width: 140px; height: 200px; } }
+        .stage-hint { text-align: center; color: var(--dorado-light); font-size: 0.9rem; margin-top: 25px; position: relative; z-index: 10; letter-spacing: 1px; }
+        @media (max-width: 768px) { .stage { height: 460px; padding-top: 20px; } .container-3d { --z: 190px; width: 170px; height: 235px; } }
 
-        /* --- VISOR DE FOTOS (LIGHTBOX) --- */
+        /* --- VISOR DE FOTOS --- */
         #visor-lightbox { display: none; position: fixed; z-index: 9999; top: 0; left: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.95); backdrop-filter: blur(10px); justify-content: center; align-items: center; flex-direction: column; }
         #img-ampliada { max-width: 90%; max-height: 80vh; border: 2px solid var(--dorado); border-radius: 12px; box-shadow: 0 0 45px rgba(212, 175, 55, 0.45); animation: zoomIn 0.3s ease-out; }
-        .cerrar-visor { position: absolute; top: 30px; right: 40px; color: var(--dorado); font-size: 50px; font-weight: bold; cursor: pointer; transition: 0.3s; }
+        .cerrar-visor { position: absolute; top: 20px; right: 30px; background: none; border: none; color: var(--dorado); font-size: 50px; line-height: 1; font-weight: bold; cursor: pointer; transition: 0.3s; padding: 5px 12px; }
         .cerrar-visor:hover { color: #fff; transform: scale(1.2); }
         @keyframes zoomIn { from { transform: scale(0.5); opacity: 0; } to { transform: scale(1); opacity: 1; } }
 
         /* --- SHOWS (FLIP CARDS) --- */
         .shows-section { display: flex; flex-direction: column; align-items: center; padding: 100px 20px; background: transparent; }
         .shows-section .main-title { font-size: clamp(32px, 4.5vw, 48px); font-weight: 700; background: var(--gradient-oro); -webkit-background-clip: text; -webkit-text-fill-color: transparent; text-transform: uppercase; margin-bottom: 55px; font-family: var(--fuente-titulo); text-align: center; }
-        .card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 30px; width: 100%; max-width: 1200px; }
-        .card { perspective: 1000px; cursor: pointer; position: relative; transform-style: preserve-3d; }
+        .card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 30px; width: 100%; max-width: 1200px; }
+        .card { perspective: 1000px; cursor: pointer; position: relative; transform-style: preserve-3d; border-radius: var(--radius); }
         .card-inner { position: relative; width: 100%; min-height: 390px; transform-style: preserve-3d; border-radius: var(--radius); transition: transform 0.7s cubic-bezier(0.4, 0.2, 0.2, 1); }
         .card.flipped .card-inner { transform: rotateY(180deg); }
         .card-face { position: absolute; inset: 0; border-radius: var(--radius); box-shadow: var(--shadow); padding: 28px; display: flex; flex-direction: column; justify-content: space-between; backface-visibility: hidden; transform-style: preserve-3d; transition: box-shadow 0.3s, filter 0.3s; border: 1px solid rgba(212, 175, 55, 0.35); overflow: hidden; }
@@ -432,22 +479,36 @@
         .bg-cuatro { background-image: url('img/canto2.jpg'); background-size: cover; background-position: center; }
         .card-back { transform: rotateY(180deg); display: flex; flex-direction: column; justify-content: space-between; background: rgba(12, 12, 16, 0.96); backdrop-filter: blur(10px); }
         .card-back h3 { font-family: var(--fuente-titulo); font-size: 1.4rem; color: var(--dorado); margin-bottom: 1.2rem; text-align: center; transform: translateZ(30px); }
-        ul.features { list-style: none; padding: 0; margin: 0; flex-grow: 1; transform: translateZ(20px); }
-        ul.features li { margin-bottom: 0.9rem; padding-left: 1.6rem; position: relative; color: var(--gris-texto); font-size: 0.95rem; }
-        ul.features li::before { content: "✦"; position: absolute; left: 0; color: var(--dorado); font-size: 1rem; }
+        ul.lista-show { list-style: none; padding: 0; margin: 0; flex-grow: 1; transform: translateZ(20px); }
+        ul.lista-show li { margin-bottom: 0.9rem; padding-left: 1.6rem; position: relative; color: var(--gris-texto); font-size: 0.95rem; }
+        ul.lista-show li::before { content: "✦"; position: absolute; left: 0; color: var(--dorado); font-size: 1rem; }
         .cta-buttons { display: flex; gap: 12px; margin-top: 1.5rem; transform: translateZ(40px); }
         .cta-buttons button { flex: 1; text-align: center; padding: 12px; border: none; cursor: pointer; border-radius: 30px; font-weight: 600; transition: all 0.3s; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 1px; font-family: var(--fuente-texto); position: relative; z-index: 20; pointer-events: auto; }
         .cta-buttons button.primary { background: var(--gradient-oro); color: #000; }
         .cta-buttons button.primary:hover { background: #fff; box-shadow: 0 0 18px rgba(212, 175, 55, 0.6); }
         @media (max-width: 768px) { .card-inner { min-height: 330px; } .card-face { padding: 20px; } .card-front h2 { font-size: 1.4rem; } .card-back h3 { font-size: 1.2rem; } }
 
-        /* --- SECCIÓN DE RESEÑAS INTEGRADAS --- */
-        .seccion-resenas-integrada { padding: 60px 20px; background: transparent; text-align: center; overflow: hidden; width: 100%; }
+        /* --- FORMULARIOS DE COTIZACIÓN / RESERVA --- */
+        .seccion-form { padding: 90px 20px; text-align: center; background: rgba(8, 8, 10, 0.9); border-top: 1px solid rgba(212, 175, 55, 0.2); }
+        .seccion-form-interna { padding: 20px 20px 60px; text-align: center; }
+        .form-cotiza { max-width: 760px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 18px; text-align: left; background: rgba(16, 16, 22, 0.75); border: 1px solid rgba(212, 175, 55, 0.35); border-radius: 20px; padding: 35px; box-shadow: var(--shadow); backdrop-filter: blur(10px); }
+        .form-cotiza .campo { display: flex; flex-direction: column; gap: 6px; }
+        .form-cotiza .campo.completo { grid-column: 1 / -1; }
+        .form-cotiza label { color: var(--dorado-light); font-size: 0.78rem; letter-spacing: 1.5px; text-transform: uppercase; font-weight: 600; }
+        .form-cotiza input, .form-cotiza select { background: rgba(255,255,255,0.04); border: 1px solid rgba(212, 175, 55, 0.4); border-radius: 10px; color: #fff; padding: 13px 14px; font-family: var(--fuente-texto); font-size: 16px; color-scheme: dark; }
+        .form-cotiza select option { background: #111; color: #fff; }
+        .form-cotiza input:focus, .form-cotiza select:focus { outline: none; border-color: var(--dorado); box-shadow: 0 0 12px rgba(212,175,55,0.35); }
+        .form-cotiza .btn-dorado { grid-column: 1 / -1; justify-self: center; margin-top: 8px; }
+        .nota-form { color: #999; font-size: 0.85rem; margin: 20px auto 0; max-width: 620px; }
+        @media (max-width: 640px) { .form-cotiza { grid-template-columns: 1fr; padding: 24px 20px; } }
+
+        /* --- RESEÑAS --- */
+        .seccion-resenas-integrada { padding: 60px 20px; background: transparent; text-align: center; overflow: hidden; width: 100%; min-height: 85vh; display: flex; flex-direction: column; justify-content: center; }
         .unique-client-carousel { position: relative; max-width: 1050px; width: 100%; margin: 0 auto; overflow: hidden; padding: 25px 0; z-index: 5; }
         .carousel-wrapper { overflow: hidden; width: 100%; }
-        .carousel-track { display: flex; width: calc(320px * 10); animation: scroll-resenas 35s linear infinite; }
+        .carousel-track { display: flex; width: max-content; animation: scroll-resenas 40s linear infinite; }
         .carousel-track:hover { animation-play-state: paused; }
-        .carousel-item { min-width: 300px; margin: 0 10px; box-sizing: border-box; }
+        .carousel-item { width: 300px; flex: 0 0 300px; margin: 0 10px; box-sizing: border-box; }
         .review-card {
             background-color: rgba(16, 16, 22, 0.85);
             border: 1px solid rgba(212, 175, 55, 0.3);
@@ -458,15 +519,12 @@
             flex-direction: column;
             justify-content: space-between;
             min-height: 230px;
+            height: 100%;
             text-align: left;
             transition: all 0.35s ease;
             backdrop-filter: blur(8px);
         }
-        .review-card:hover {
-            border-color: var(--dorado);
-            transform: translateY(-6px);
-            box-shadow: 0 12px 30px rgba(212, 175, 55, 0.22);
-        }
+        .review-card:hover { border-color: var(--dorado); transform: translateY(-6px); box-shadow: 0 12px 30px rgba(212, 175, 55, 0.22); }
         .review-text { font-size: 0.95rem; color: var(--gris-texto); margin-bottom: 20px; line-height: 1.65; font-style: italic; font-weight: 300; }
         .reviewer-info { display: flex; justify-content: space-between; align-items: center; border-top: 1px solid rgba(212, 175, 55, 0.15); padding-top: 15px; }
         .reviewer-name { font-weight: 700; color: var(--dorado-light); font-family: var(--fuente-titulo); text-transform: uppercase; font-size: 0.9rem; letter-spacing: 1px; }
@@ -475,17 +533,17 @@
         .fade-overlay.left { left: 0; background: linear-gradient(to right, rgba(5, 5, 7, 1) 0%, rgba(5, 5, 7, 0) 100%); }
         .fade-overlay.right { right: 0; background: linear-gradient(to left, rgba(5, 5, 7, 1) 0%, rgba(5, 5, 7, 0) 100%); }
         @keyframes scroll-resenas { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
-        @media (max-width: 768px) { .carousel-item { min-width: 260px; margin: 0 10px; } .fade-overlay { width: 10%; } }
+        @media (max-width: 768px) { .carousel-item { width: 260px; flex-basis: 260px; } .fade-overlay { width: 10%; } }
 
-        /* --- TARJETAS INTERACTIVAS (RESTAURANTE) --- */
+        /* --- RESTAURANTE --- */
         .seccion-restaurante { padding: 60px 20px 100px 20px; color: var(--blanco); text-align: center; }
         .titulo-restaurante { font-size: 2.8rem; background: var(--gradient-oro); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 10px; text-transform: uppercase; }
         .subtitulo-restaurante { color: var(--gris-texto); margin-bottom: 18px; font-size: 1.1rem; letter-spacing: 1.5px; }
         .nota-temporada { font-size: 0.9rem; color: #999; font-style: italic; margin-bottom: 40px; }
         .submenu-restaurante { display: flex; justify-content: center; gap: 15px; margin-bottom: 50px; flex-wrap: wrap; }
-        .btn-menu { background: rgba(255,255,255,0.03); border: 1px solid rgba(212, 175, 55, 0.3); color: var(--gris-texto); padding: 11px 28px; cursor: pointer; font-weight: 600; border-radius: 30px; transition: all 0.3s ease; text-transform: uppercase; font-size: 0.82rem; letter-spacing: 1.5px; }
+        .btn-menu { background: rgba(255,255,255,0.03); border: 1px solid rgba(212, 175, 55, 0.3); color: var(--gris-texto); padding: 11px 28px; cursor: pointer; font-weight: 600; border-radius: 30px; transition: all 0.3s ease; text-transform: uppercase; font-size: 0.82rem; letter-spacing: 1.5px; font-family: var(--fuente-texto); }
         .btn-menu:hover, .btn-menu.activo { border-color: transparent; color: #000; background: var(--gradient-oro); box-shadow: 0 0 18px rgba(212, 175, 55, 0.35); }
-        .menu-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 28px; max-width: 1150px; margin: 0 auto 50px auto; }
+        .menu-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 28px; max-width: 1150px; margin: 0 auto 50px auto; }
         .tarjeta-interactiva { position: relative; height: 480px; border-radius: 18px; overflow: hidden; cursor: pointer; box-shadow: 0 12px 28px rgba(0,0,0,0.6); border: 1px solid rgba(212, 175, 55, 0.22); transition: transform 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease; }
         .tarjeta-interactiva:hover { transform: translateY(-8px); border-color: var(--dorado); box-shadow: 0 15px 35px rgba(0,0,0,0.8), 0 0 20px rgba(212, 175, 55, 0.2); }
         .tarjeta-bg { width: 100%; height: 100%; background-size: cover; background-position: center; transition: transform 0.8s ease; }
@@ -497,11 +555,12 @@
         .tarjeta-interactiva.activa .tarjeta-titulo { margin-bottom: 18px; font-size: 1.85rem; color: var(--dorado); }
         .tarjeta-interactiva.activa .tarjeta-desc { max-height: 300px; opacity: 1; }
         .icono-touch { position: absolute; top: 18px; right: 18px; color: var(--dorado-light); background: rgba(0,0,0,0.65); backdrop-filter: blur(4px); border-radius: 50%; width: 38px; height: 38px; display: flex; align-items: center; justify-content: center; font-size: 0.9rem; border: 1px solid rgba(212, 175, 55, 0.6); z-index: 5; }
+        .horarios-nota { display: inline-block; margin: 0 auto 40px; padding: 10px 22px; border: 1px solid rgba(212, 175, 55, 0.35); border-radius: 50px; color: var(--dorado-light); font-size: 0.88rem; letter-spacing: 1px; background: rgba(212,175,55,0.05); }
 
-        /* --- PROMOCIONES RESTAURANTE --- */
+        /* --- PROMOCIONES --- */
         .seccion-promociones { padding: 90px 20px; background: linear-gradient(135deg, rgba(12,12,15,0.95) 0%, rgba(45,10,15,0.85) 50%, rgba(12,12,15,0.95) 100%); border-top: 1px solid rgba(212, 175, 55, 0.3); border-bottom: 1px solid rgba(212, 175, 55, 0.3); text-align: center; margin: 40px 0; }
         .promos-grid { display: flex; justify-content: center; gap: 30px; max-width: 1150px; margin: 45px auto 0; flex-wrap: wrap; }
-        .tarjeta-promo { background: rgba(8, 8, 12, 0.85); backdrop-filter: blur(10px); border: 1px dashed rgba(212, 175, 55, 0.6); border-radius: 16px; padding: 42px 30px; width: 330px; transition: all 0.4s ease; position: relative; overflow: hidden; box-shadow: 0 10px 25px rgba(0,0,0,0.5); }
+        .tarjeta-promo { background: rgba(8, 8, 12, 0.85); backdrop-filter: blur(10px); border: 1px dashed rgba(212, 175, 55, 0.6); border-radius: 16px; padding: 42px 30px; width: min(330px, 100%); transition: all 0.4s ease; position: relative; overflow: hidden; box-shadow: 0 10px 25px rgba(0,0,0,0.5); }
         .tarjeta-promo:hover { transform: translateY(-8px); background: rgba(20, 15, 18, 0.95); border-style: solid; border-color: var(--dorado); box-shadow: 0 15px 35px rgba(0,0,0,0.8), 0 0 20px rgba(212, 175, 55, 0.2); }
         .tarjeta-promo i { font-size: 2.6rem; color: var(--dorado); margin-bottom: 20px; display: inline-block; transition: transform 0.3s ease; }
         .tarjeta-promo:hover i { transform: scale(1.12) rotate(5deg); color: var(--dorado-light); }
@@ -515,63 +574,87 @@
         .contenedor-mapa { max-width: 1050px; margin: 35px auto 25px; padding: 12px; border: 1px solid rgba(212, 175, 55, 0.45); border-radius: 18px; background: rgba(212, 175, 55, 0.03); box-shadow: var(--shadow); overflow: hidden; }
         .contenedor-mapa iframe { border-radius: 10px; display: block; }
 
-        /* --- FOOTER & BOTÓN FLOTANTE --- */
+        /* Color de respaldo para todos los títulos con degradado de oro */
+        .nav-logo, .hero h1, .qs-texto h2, .banner-navidad h2, .salones > h2, .section-features .title,
+        .shows-section .main-title, .titulo-restaurante, .ubicacion-section h2 { color: var(--dorado); background-clip: text; }
+
+        /* --- FOOTER, WHATSAPP FLOTANTE Y AVISO --- */
         footer { padding: 65px 20px; text-align: center; border-top: 1px solid rgba(212, 175, 55, 0.2); color: #888; font-size: 0.9rem; letter-spacing: 1.5px; background: rgba(3, 3, 5, 0.98); }
         .social-icons { margin-bottom: 25px; }
         .social-icons a { display: inline-flex; align-items: center; justify-content: center; width: 46px; height: 46px; border-radius: 50%; border: 1px solid rgba(212, 175, 55, 0.4); color: var(--dorado); font-size: 1.3rem; margin: 0 10px; transition: all 0.35s ease; text-decoration: none; background: rgba(212, 175, 55, 0.05); }
         .social-icons a:hover { background: var(--gradient-oro); color: #000; border-color: transparent; transform: translateY(-4px) scale(1.08); box-shadow: 0 0 20px rgba(212, 175, 55, 0.5); }
         .btn-whatsapp-flotante { position: fixed; bottom: 30px; right: 30px; width: 62px; height: 62px; background-color: #25d366; color: white; border-radius: 50%; text-align: center; font-size: 34px; box-shadow: 0 6px 20px rgba(0,0,0,0.6); z-index: 2000; display: flex; align-items: center; justify-content: center; text-decoration: none; transition: all 0.3s ease; border: 2px solid var(--dorado); }
         .btn-whatsapp-flotante:hover { transform: scale(1.1) translateY(-3px); box-shadow: 0 0 25px #25d366; }
+        .wa-tip { position: fixed; bottom: 42px; right: 105px; z-index: 2000; background: #fff; color: #111; padding: 10px 12px 10px 16px; border-radius: 14px; font-size: 0.85rem; font-weight: 600; box-shadow: 0 6px 20px rgba(0,0,0,0.5); display: none; align-items: center; gap: 8px; max-width: 220px; line-height: 1.3; }
+        .wa-tip.visible { display: flex; animation: fadeIn 0.5s ease; }
+        .wa-tip::after { content: ''; position: absolute; right: -7px; top: 50%; transform: translateY(-50%) rotate(45deg); width: 14px; height: 14px; background: #fff; }
+        .wa-tip button { background: none; border: none; color: #666; font-size: 1.2rem; line-height: 1; cursor: pointer; padding: 2px 4px; }
+        @media (max-width: 480px) { .wa-tip { right: 24px; bottom: 105px; } .wa-tip::after { right: 26px; top: auto; bottom: -7px; transform: rotate(45deg); } }
+
+        /* --- MOVIMIENTO REDUCIDO (accesibilidad) --- */
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+            #stars, #stars2, #stars3, .snowflake { display: none; }
+            .ring { animation: none; }
+            .carousel-track { animation: none; }
+            .carousel-wrapper { overflow-x: auto; }
+            .carousel-item[aria-hidden="true"] { display: none; }
+        }
     </style>
 </head>
 <body>
 
-    <div id="preloader">
+    <div id="preloader" aria-hidden="true">
         <div class="spinner-dorado"></div>
     </div>
 
-    <div class="top-bar">
+    <div class="top-bar" id="top-bar">
         🎄 <span>MAGIA DECEMBRINA :</span> AGENDA ABIERTA PARA POSADAS, CENAS NAVIDEÑAS Y EVENTOS DE FIN DE AÑO ✨
     </div>
 
-    <div class="fondo-animado" id="fondo-estrellas">
+    <div class="fondo-animado" id="fondo-estrellas" aria-hidden="true">
         <div id="stars"></div>
         <div id="stars2"></div>
         <div id="stars3"></div>
     </div>
 
-    <nav class="navbar">
-        <div class="nav-logo"><i class="fas fa-holly-berry"></i> Finca Maldonado</div>
-        <div class="hamburger" onclick="toggleMenu()">
-            <i class="fas fa-bars"></i>
-        </div>
+    <nav class="navbar" aria-label="Navegación principal">
+        <div class="nav-logo"><i class="fas fa-holly-berry" aria-hidden="true"></i> Finca Maldonado</div>
+        <button type="button" class="hamburger" id="hamburger" aria-label="Abrir menú" aria-expanded="false" aria-controls="navMenu" onclick="toggleMenu()">
+            <i class="fas fa-bars" aria-hidden="true"></i>
+        </button>
         <div class="nav-menu" id="navMenu">
-            <button class="btn-star activo" onclick="cambiarVista('eventos', this)">
+            <button type="button" class="btn-star activo" data-vista="eventos" onclick="cambiarVista('eventos')">
                 EVENTOS
-                <div class="star-1"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 784.11 815.53"><path class="fil0" d="M392.05 0c-20.9,210.08 -184.06,378.41 -392.05,407.78 207.96,29.37 371.12,197.68 392.05,407.74 20.93,-210.06 184.09,-378.37 392.05,-407.74 -207.98,-29.38 -371.16,-197.69 -392.06,-407.78z"></path></svg></div>
+                <div class="star-1" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 784.11 815.53"><path d="M392.05 0c-20.9,210.08 -184.06,378.41 -392.05,407.78 207.96,29.37 371.12,197.68 392.05,407.74 20.93,-210.06 184.09,-378.37 392.05,-407.74 -207.98,-29.38 -371.16,-197.69 -392.06,-407.78z"></path></svg></div>
             </button>
-            <button class="btn-star" onclick="cambiarVista('restaurante', this)">
+            <button type="button" class="btn-star" data-vista="restaurante" onclick="cambiarVista('restaurante')">
                 RESTAURANTE
-                <div class="star-1"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 784.11 815.53"><path class="fil0" d="M392.05 0c-20.9,210.08 -184.06,378.41 -392.05,407.78 207.96,29.37 371.12,197.68 392.05,407.74 20.93,-210.06 184.09,-378.37 392.05,-407.74 -207.98,-29.38 -371.16,-197.69 -392.06,-407.78z"></path></svg></div>
+                <div class="star-1" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 784.11 815.53"><path d="M392.05 0c-20.9,210.08 -184.06,378.41 -392.05,407.78 207.96,29.37 371.12,197.68 392.05,407.74 20.93,-210.06 184.09,-378.37 392.05,-407.74 -207.98,-29.38 -371.16,-197.69 -392.06,-407.78z"></path></svg></div>
             </button>
-            <button class="btn-star" onclick="cambiarVista('resenas', this)">
+            <button type="button" class="btn-star" data-vista="resenas" onclick="cambiarVista('resenas')">
                 RESEÑAS
-                <div class="star-1"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 784.11 815.53"><path class="fil0" d="M392.05 0c-20.9,210.08 -184.06,378.41 -392.05,407.78 207.96,29.37 371.12,197.68 392.05,407.74 20.93,-210.06 184.09,-378.37 392.05,-407.74 -207.98,-29.38 -371.16,-197.69 -392.06,-407.78z"></path></svg></div>
+                <div class="star-1" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 784.11 815.53"><path d="M392.05 0c-20.9,210.08 -184.06,378.41 -392.05,407.78 207.96,29.37 371.12,197.68 392.05,407.74 20.93,-210.06 184.09,-378.37 392.05,-407.74 -207.98,-29.38 -371.16,-197.69 -392.06,-407.78z"></path></svg></div>
             </button>
         </div>
     </nav>
 
-    <a href="https://wa.me/5565796506?text=Hola%20Finca%20Maldonado,%20vengo%20de%20su%20sitio%20web%20y%20me%20interesa%20informaci%C3%B3n.%20%E2%9C%A8" class="btn-whatsapp-flotante" target="_blank"><i class="fab fa-whatsapp"></i></a>
+    <a href="https://wa.me/525565796506" data-wa="Hola Finca Maldonado, vengo de su sitio web y me interesa información. ✨" class="btn-whatsapp-flotante" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp"><i class="fab fa-whatsapp" aria-hidden="true"></i></a>
+    <div class="wa-tip" id="wa-tip" role="status">
+        <span>¿Cotizamos tu evento?</span>
+        <button type="button" aria-label="Cerrar aviso" onclick="cerrarWaTip()">×</button>
+    </div>
 
+    <main>
     <div id="vista-eventos" class="vista-seccion vista-activa">
-        
+
         <header class="hero" id="hero-principal">
             <div class="overlay"></div>
             <div class="hero-content reveal">
-                <img src="img/logo.jpg" alt="Finca Maldonado" class="logo-principal">
-                <div><span class="hero-badge"><i class="fas fa-sparkles"></i> Temporada de Gala</span></div>
+                <img src="img/logo.jpg" alt="Logotipo de Finca Maldonado" class="logo-principal" width="175" height="175">
+                <div><span class="hero-badge"><i class="fas fa-star" aria-hidden="true"></i> Temporada de Gala</span></div>
                 <h1>Elegancia en cada detalle</h1>
-                <p style="margin-bottom: 35px; color: var(--gris-texto); font-size: 1.15rem; font-weight: 300; letter-spacing: 1px;">Experiencias exclusivas y momentos inolvidables en el mejor entorno.</p>
+                <p class="hero-sub">Experiencias exclusivas y momentos inolvidables en el mejor entorno.</p>
                 <a href="#salones" class="btn-dorado">Explorar Salones</a>
             </div>
         </header>
@@ -583,7 +666,7 @@
                     <p>Nacida en Cuautitlán, Finca Maldonado surgió con el propósito de crear un espacio donde la tradición mexicana y la elegancia contemporánea se unieran. Hoy, somos mucho más que un recinto de eventos; somos el escenario de tus mejores recuerdos.</p>
                     <p>Ya sea celebrando una boda de ensueño bajo las estrellas, unos XV años inolvidables, una posada espectacular o disfrutando de una tarde en nuestro exclusivo restaurante con platillos de alta cocina, nuestro compromiso es hacerte sentir en casa con un servicio impecable.</p>
                 </div>
-                <div class="qs-img"><img src="img/fondo.jpg" alt="Nosotros"></div>
+                <div class="qs-img"><img src="img/fondo.jpg" alt="Instalaciones de Finca Maldonado" loading="lazy" decoding="async"></div>
             </div>
         </section>
 
@@ -593,17 +676,17 @@
                 <p class="subtitle">Detalles que marcan la diferencia</p>
                 <div class="features">
                     <div class="feature">
-                        <i class="fas fa-music feature-icon"></i>
+                        <i class="fas fa-music feature-icon" aria-hidden="true"></i>
                         <h3>Audio e Iluminación</h3>
                         <p>Sistemas de última generación para crear la atmósfera perfecta y envolvente en tu gran día.</p>
                     </div>
                     <div class="feature">
-                        <i class="fas fa-utensils feature-icon"></i>
+                        <i class="fas fa-utensils feature-icon" aria-hidden="true"></i>
                         <h3>Banquetes Premium</h3>
                         <p>Exquisitos menús a tiempos elaborados por chefs de alta cocina con ingredientes de primera.</p>
                     </div>
                     <div class="feature">
-                        <i class="fas fa-camera-retro feature-icon"></i>
+                        <i class="fas fa-camera-retro feature-icon" aria-hidden="true"></i>
                         <h3>Escenarios Mágicos</h3>
                         <p>Hermosos rincones arquitectónicos y fuentes diseñados para enmarcar tus mejores fotografías.</p>
                     </div>
@@ -611,11 +694,11 @@
             </div>
         </section>
 
-        <!-- BANNER TEMPORADA NAVIDEÑA Y FIN DE AÑO -->
-        <section style="padding: 0 20px;">
+        <!-- BANNER TEMPORADA NAVIDEÑA (se oculta solo fuera de temporada: 15 nov – 6 ene) -->
+        <section style="padding: 0 20px;" id="banner-navidad-wrap">
             <div class="banner-navidad reveal">
                 <div class="banner-navidad-inner">
-                    <span class="navidad-badge">✨ Temporada Decembrina 2026 ✨</span>
+                    <span class="navidad-badge">✨ Temporada Decembrina <span id="anio-navidad">2026</span> ✨</span>
                     <h2>🎄 Posadas, Navidad y Fin de Año 🥂</h2>
                     <p class="banner-navidad-desc">
                         Cierra el año celebrando a lo grande en Finca Maldonado. Contamos con paquetes exclusivos para posadas empresariales, cenas familiares y galas de fin de año con banquete de temporada, iluminación cálida y el ambiente más distinguido de Cuautitlán.
@@ -623,17 +706,17 @@
 
                     <div class="navidad-highlights">
                         <div class="navidad-pill">
-                            <i class="fas fa-glass-cheers"></i>
+                            <i class="fas fa-glass-cheers" aria-hidden="true"></i>
                             <h4>Posadas Corporativas</h4>
                             <p>Audio, pista iluminada, DJ y brindis especial para celebrar los logros de tu equipo.</p>
                         </div>
                         <div class="navidad-pill">
-                            <i class="fas fa-utensils"></i>
+                            <i class="fas fa-utensils" aria-hidden="true"></i>
                             <h4>Menús Decembrinos</h4>
                             <p>Platillos de alta cocina con el toque cálido y tradicional de las fiestas de invierno.</p>
                         </div>
                         <div class="navidad-pill">
-                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star" aria-hidden="true"></i>
                             <h4>Ambiente Mágico</h4>
                             <p>Instalaciones vestidas de gala para una velada inolvidable junto a tus seres queridos.</p>
                         </div>
@@ -645,8 +728,8 @@
                         </p>
                     </div>
 
-                    <a href="https://wa.me/5565796506?text=Hola%20Finca%20Maldonado,%20me%20interesan%20los%20paquetes%20para%20Posadas%20y%20Eventos%20Navide%C3%B1os.%20%F0%9F%8E%84%F0%9F%A5%82" target="_blank" class="btn-dorado" style="background: linear-gradient(135deg, #8b0000 0%, #5a0812 100%); border-color: var(--dorado); color: #fff;">
-                        <i class="fab fa-whatsapp"></i> Cotizar Posada o Evento Navideño
+                    <a href="https://wa.me/525565796506" data-wa="Hola Finca Maldonado, me interesan los paquetes para Posadas y Eventos Navideños. 🎄🥂" target="_blank" rel="noopener" class="btn-dorado btn-navidad">
+                        <i class="fab fa-whatsapp" aria-hidden="true"></i> Cotizar Posada o Evento Navideño
                     </a>
                 </div>
             </div>
@@ -657,101 +740,104 @@
             <p class="salones-sub reveal">Escenarios diseñados para deslumbrar</p>
             <div class="grid-salones">
                 <div class="card-salon reveal" onclick="cotizarSalon('Salón Grande')">
-                    <div class="img-container">
-                        <div class="flecha-galeria izquierda" onclick="cambiarFotoSalon('grande', -1, event)">❮</div>
-                        <img id="img-grande" src="img/salongrande.jpg" alt="Salón Grande">
-                        <div class="flecha-galeria derecha" onclick="cambiarFotoSalon('grande', 1, event)">❯</div>
+                    <div class="img-container" data-salon="grande">
+                        <button type="button" class="flecha-galeria izquierda" aria-label="Foto anterior del Salón Grande" onclick="cambiarFotoSalon('grande', -1, event)">❮</button>
+                        <img id="img-grande" src="img/salongrande.jpg" alt="Salón Grande de Finca Maldonado" loading="lazy" decoding="async">
+                        <button type="button" class="flecha-galeria derecha" aria-label="Foto siguiente del Salón Grande" onclick="cambiarFotoSalon('grande', 1, event)">❯</button>
                         <span class="capacidad">400 Invitados Max</span>
+                        <div class="puntos-galeria" id="puntos-grande" aria-hidden="true"></div>
                     </div>
                     <div class="info-salon">
                         <h3>Salón Grande</h3>
                         <p>Un espacio majestuoso para bodas y galas inolvidables.</p>
-                        <button class="btn-seleccionar">COTIZAR AHORA</button>
+                        <button type="button" class="btn-seleccionar">COTIZAR AHORA</button>
                     </div>
                 </div>
                 <div class="card-salon reveal" onclick="cotizarSalon('Salón Chico')">
-                    <div class="img-container">
-                        <div class="flecha-galeria izquierda" onclick="cambiarFotoSalon('chico', -1, event)">❮</div>
-                        <img id="img-chico" src="img/salonchico.jpg" alt="Salón Chico">
-                        <div class="flecha-galeria derecha" onclick="cambiarFotoSalon('chico', 1, event)">❯</div>
+                    <div class="img-container" data-salon="chico">
+                        <button type="button" class="flecha-galeria izquierda" aria-label="Foto anterior del Salón Chico" onclick="cambiarFotoSalon('chico', -1, event)">❮</button>
+                        <img id="img-chico" src="img/salonchico.jpg" alt="Salón Chico de Finca Maldonado" loading="lazy" decoding="async">
+                        <button type="button" class="flecha-galeria derecha" aria-label="Foto siguiente del Salón Chico" onclick="cambiarFotoSalon('chico', 1, event)">❯</button>
                         <span class="capacidad">250 Invitados Max</span>
+                        <div class="puntos-galeria" id="puntos-chico" aria-hidden="true"></div>
                     </div>
                     <div class="info-salon">
                         <h3>Salón Chico</h3>
                         <p>Perfecto para XV Años, posadas y eventos corporativos.</p>
-                        <button class="btn-seleccionar">COTIZAR AHORA</button>
+                        <button type="button" class="btn-seleccionar">COTIZAR AHORA</button>
                     </div>
                 </div>
                 <div class="card-salon reveal" onclick="cotizarSalon('Salón Baby')">
-                    <div class="img-container">
-                        <div class="flecha-galeria izquierda" onclick="cambiarFotoSalon('baby', -1, event)">❮</div>
-                        <img id="img-baby" src="img/salonbaby.jpg" alt="Salón Baby">
-                        <div class="flecha-galeria derecha" onclick="cambiarFotoSalon('baby', 1, event)">❯</div>
+                    <div class="img-container" data-salon="baby">
+                        <button type="button" class="flecha-galeria izquierda" aria-label="Foto anterior del Salón Baby" onclick="cambiarFotoSalon('baby', -1, event)">❮</button>
+                        <img id="img-baby" src="img/salonbaby.jpg" alt="Salón Baby de Finca Maldonado" loading="lazy" decoding="async">
+                        <button type="button" class="flecha-galeria derecha" aria-label="Foto siguiente del Salón Baby" onclick="cambiarFotoSalon('baby', 1, event)">❯</button>
                         <span class="capacidad">230 Invitados Max</span>
+                        <div class="puntos-galeria" id="puntos-baby" aria-hidden="true"></div>
                     </div>
                     <div class="info-salon">
                         <h3>Salón Baby</h3>
                         <p>El lugar acogedor y distinguido para celebraciones íntimas.</p>
-                        <button class="btn-seleccionar">COTIZAR AHORA</button>
+                        <button type="button" class="btn-seleccionar">COTIZAR AHORA</button>
                     </div>
                 </div>
             </div>
         </section>
 
         <section class="banners-temporada reveal">
-            <h2 style="background: var(--gradient-oro); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 15px; font-size: 2.6rem; text-transform: uppercase;">Fechas Especiales</h2>
-            <p style="color: var(--gris-texto); letter-spacing: 2px; text-transform: uppercase; font-size: 0.9rem; margin-bottom: 45px;">Todo lo que necesitas para tu gran celebración</p>
+            <h2 class="titulo-oro titulo-seccion">Fechas Especiales</h2>
+            <p class="subtitulo-seccion">Todo lo que necesitas para tu gran celebración</p>
             <div class="grid-banners">
-                <div class="banner-item bg-bodas" onclick="window.open('https://wa.me/5565796506?text=Hola%20Finca%20Maldonado,%20nos%20gustaría%20cotizar%20nuestra%20boda.%20¡Queremos%20un%20evento%20de%20ensueño!%20💍✨', '_blank')">
+                <div class="banner-item bg-bodas" onclick="abrirWA('Hola Finca Maldonado, nos gustaría cotizar nuestra boda. ¡Queremos un evento de ensueño! 💍✨')">
                     <div class="banner-content">
-                        <h3><i class="fas fa-ring"></i> Boda de Ensueño</h3>
+                        <h3><i class="fas fa-ring" aria-hidden="true"></i> Boda de Ensueño</h3>
                         <p>Di 'sí, acepto' en un entorno mágico. Espacios bajo las estrellas y servicio impecable para tu gran día.</p>
-                        <button class="btn-banner">Cotizar Boda</button>
+                        <button type="button" class="btn-banner">Cotizar Boda</button>
                     </div>
                 </div>
-                <div class="banner-item bg-xv" onclick="window.open('https://wa.me/5565796506?text=Hola%20Finca%20Maldonado,%20queremos%20cotizar%20la%20fiesta%20de%20XV%20años.%20¡Buscamos%20una%20celebración%20inolvidable!%20👸✨', '_blank')">
+                <div class="banner-item bg-xv" onclick="abrirWA('Hola Finca Maldonado, queremos cotizar la fiesta de XV años. ¡Buscamos una celebración inolvidable! 👸✨')">
                     <div class="banner-content">
-                        <h3><i class="fas fa-crown"></i> Tus XV Inolvidables</h3>
+                        <h3><i class="fas fa-crown" aria-hidden="true"></i> Tus XV Inolvidables</h3>
                         <p>Celebra tus quince con nosotros. Salones perfectos y paquetes exclusivos para tu gran debut.</p>
-                        <button class="btn-banner">Ver Paquetes</button>
+                        <button type="button" class="btn-banner">Ver Paquetes</button>
                     </div>
                 </div>
-                <div class="banner-item bg-graduaciones" onclick="window.open('https://wa.me/5565796506?text=Hola,%20estamos%20buscando%20salón%20para%20nuestra%20Graduación%202026.%20🎓', '_blank')">
+                <div class="banner-item bg-graduaciones" onclick="abrirWA('Hola, estamos buscando salón para nuestra Graduación {ANIO}. 🎓')">
                     <div class="banner-content">
-                        <h3><i class="fas fa-graduation-cap"></i> Graduaciones</h3>
+                        <h3><i class="fas fa-graduation-cap" aria-hidden="true"></i> Graduaciones</h3>
                         <p>Cerramos ciclos a lo grande. Paquetes completos con menú, DJ y pista iluminada para tu generación.</p>
-                        <button class="btn-banner">Ver Paquetes</button>
+                        <button type="button" class="btn-banner">Ver Paquetes</button>
                     </div>
                 </div>
             </div>
         </section>
 
         <section class="stage reveal">
-            <h2 class="title" style="font-family: var(--fuente-titulo); background: var(--gradient-oro); -webkit-background-clip: text; -webkit-text-fill-color: transparent; font-size: 2.5rem; text-transform: uppercase; text-align: center; margin-bottom: 20px; position: relative; z-index: 10;">Recorrido 3D</h2>
+            <h2 class="titulo-oro" style="font-size: 2.5rem; text-transform: uppercase; text-align: center; margin-bottom: 20px; position: relative; z-index: 10;">Recorrido 3D</h2>
             <div class="container-3d">
                 <div class="ring">
-                    <div class="img-3d" style="--r: 0deg;" onclick="abrirFoto(this)"><img src="img/salonchico.jpg" alt="chico"></div>
-                    <div class="img-3d" style="--r: 51.4deg;" onclick="abrirFoto(this)"><img src="img/salonbaby.jpg" alt="baby"></div>
-                    <div class="img-3d" style="--r: 102.8deg;" onclick="abrirFoto(this)"><img src="img/jardin.jpg" alt="Jardín"></div>
-                    <div class="img-3d" style="--r: 154.2deg;" onclick="abrirFoto(this)"><img src="img/candybar.jpg" alt="Candy Bar"></div>
-                    <div class="img-3d" style="--r: 205.6deg;" onclick="abrirFoto(this)"><img src="img/corazon.jpg" alt="Corazón"></div>
-                    <div class="img-3d" style="--r: 257deg;" onclick="abrirFoto(this)"><img src="img/fuente.jpg" alt="Fuente"></div>
-                    <div class="img-3d" style="--r: 308.4deg;" onclick="abrirFoto(this)"><img src="img/salongrande.jpg" alt="grande"></div>
+                    <div class="img-3d" style="--r: 0deg;" data-kbd role="button" tabindex="0" aria-label="Ampliar foto: Salón Chico" onclick="abrirFoto(this)"><img src="img/salonchico.jpg" alt="Salón Chico" loading="lazy" decoding="async"></div>
+                    <div class="img-3d" style="--r: 51.4deg;" data-kbd role="button" tabindex="0" aria-label="Ampliar foto: Salón Baby" onclick="abrirFoto(this)"><img src="img/salonbaby.jpg" alt="Salón Baby" loading="lazy" decoding="async"></div>
+                    <div class="img-3d" style="--r: 102.8deg;" data-kbd role="button" tabindex="0" aria-label="Ampliar foto: Jardín" onclick="abrirFoto(this)"><img src="img/jardin.jpg" alt="Jardín" loading="lazy" decoding="async"></div>
+                    <div class="img-3d" style="--r: 154.2deg;" data-kbd role="button" tabindex="0" aria-label="Ampliar foto: Candy Bar" onclick="abrirFoto(this)"><img src="img/candybar.jpg" alt="Candy Bar" loading="lazy" decoding="async"></div>
+                    <div class="img-3d" style="--r: 205.6deg;" data-kbd role="button" tabindex="0" aria-label="Ampliar foto: Corazón" onclick="abrirFoto(this)"><img src="img/corazon.jpg" alt="Corazón decorativo" loading="lazy" decoding="async"></div>
+                    <div class="img-3d" style="--r: 257deg;" data-kbd role="button" tabindex="0" aria-label="Ampliar foto: Fuente" onclick="abrirFoto(this)"><img src="img/fuente.jpg" alt="Fuente" loading="lazy" decoding="async"></div>
+                    <div class="img-3d" style="--r: 308.4deg;" data-kbd role="button" tabindex="0" aria-label="Ampliar foto: Salón Grande" onclick="abrirFoto(this)"><img src="img/salongrande.jpg" alt="Salón Grande" loading="lazy" decoding="async"></div>
                 </div>
             </div>
-            <p style="text-align: center; color: var(--dorado-light); font-size: 0.9rem; margin-top: 25px; position: relative; z-index: 10; letter-spacing: 1px;"><i class="fas fa-search-plus"></i> Toque cualquier fotografía para ampliar</p>
+            <p class="stage-hint"><i class="fas fa-search-plus" aria-hidden="true"></i> Toque cualquier fotografía para ampliar</p>
         </section>
 
-        <div id="visor-lightbox" onclick="cerrarFoto()">
-            <span class="cerrar-visor" onclick="cerrarFoto()">×</span>
+        <div id="visor-lightbox" role="dialog" aria-modal="true" aria-label="Foto ampliada">
+            <button type="button" class="cerrar-visor" id="cerrar-visor" aria-label="Cerrar foto" onclick="cerrarFoto()">×</button>
             <img id="img-ampliada" src="" alt="Vista ampliada">
         </div>
 
         <section class="shows-section reveal">
             <h2 class="main-title">Shows & Entretenimiento</h2>
             <div class="card-grid">
-                
-                <div class="card" onclick="voltearTarjeta(event, this)">
+
+                <div class="card" data-kbd role="button" tabindex="0" aria-label="Robot LED: ver detalles" onclick="voltearTarjeta(event, this)">
                     <div class="card-inner">
                         <div class="card-face card-front bg-uno">
                             <div>
@@ -761,19 +847,19 @@
                         </div>
                         <div class="card-face card-back">
                             <h3>Robot LED</h3>
-                            <ul class="features">
+                            <ul class="lista-show">
                                 <li>Show interactivo en pista</li>
                                 <li>Efectos láser y luces LED</li>
                                 <li>Disparos de humo</li>
                             </ul>
                             <div class="cta-buttons">
-                                <button class="primary" onclick="abrirShowWhatsApp(event, 'Hola me interesa cotizar el show del Robot LED')">Cotizar Show</button>
+                                <button type="button" class="primary" onclick="abrirShowWhatsApp(event, 'Hola me interesa cotizar el show del Robot LED')">Cotizar Show</button>
                             </div>
                         </div>
                     </div>
                 </div>
 
-                <div class="card" onclick="voltearTarjeta(event, this)">
+                <div class="card" data-kbd role="button" tabindex="0" aria-label="Show Folclórico: ver detalles" onclick="voltearTarjeta(event, this)">
                     <div class="card-inner">
                         <div class="card-face card-front bg-dos">
                             <div>
@@ -783,19 +869,19 @@
                         </div>
                         <div class="card-face card-back">
                             <h3>Show Folclórico</h3>
-                            <ul class="features">
+                            <ul class="lista-show">
                                 <li>Bailarines profesionales</li>
                                 <li>Trajes típicos regionales</li>
                                 <li>Ambiente 100% mexicano</li>
                             </ul>
                             <div class="cta-buttons">
-                                <button class="primary" onclick="abrirShowWhatsApp(event, 'Hola me interesa cotizar el Show Folclórico')">Cotizar Show</button>
+                                <button type="button" class="primary" onclick="abrirShowWhatsApp(event, 'Hola me interesa cotizar el Show Folclórico')">Cotizar Show</button>
                             </div>
                         </div>
                     </div>
                 </div>
 
-                <div class="card" onclick="voltearTarjeta(event, this)">
+                <div class="card" data-kbd role="button" tabindex="0" aria-label="Voz Regional: ver detalles" onclick="voltearTarjeta(event, this)">
                     <div class="card-inner">
                         <div class="card-face card-front bg-tres">
                             <div>
@@ -805,19 +891,19 @@
                         </div>
                         <div class="card-face card-back">
                             <h3>Música Regional</h3>
-                            <ul class="features">
+                            <ul class="lista-show">
                                 <li>Éxitos de mariachi y rancheras</li>
                                 <li>Interacción con los invitados</li>
                                 <li>Ideal para la hora de la cena</li>
                             </ul>
                             <div class="cta-buttons">
-                                <button class="primary" onclick="abrirShowWhatsApp(event, 'Hola me interesa cotizar el Show de Música Regional')">Cotizar Show</button>
+                                <button type="button" class="primary" onclick="abrirShowWhatsApp(event, 'Hola me interesa cotizar el Show de Música Regional')">Cotizar Show</button>
                             </div>
                         </div>
                     </div>
                 </div>
 
-                <div class="card" onclick="voltearTarjeta(event, this)">
+                <div class="card" data-kbd role="button" tabindex="0" aria-label="Show de Baladas: ver detalles" onclick="voltearTarjeta(event, this)">
                     <div class="card-inner">
                         <div class="card-face card-front bg-cuatro">
                             <div>
@@ -827,13 +913,13 @@
                         </div>
                         <div class="card-face card-back">
                             <h3>Show de Baladas</h3>
-                            <ul class="features">
+                            <ul class="lista-show">
                                 <li>Repertorio romántico y versátil</li>
                                 <li>Ambiente musical elegante</li>
                                 <li>Perfecto para recepción o cena</li>
                             </ul>
                             <div class="cta-buttons">
-                                <button class="primary" onclick="abrirShowWhatsApp(event, 'Hola me interesa cotizar el Show de Baladas')">Cotizar Show</button>
+                                <button type="button" class="primary" onclick="abrirShowWhatsApp(event, 'Hola me interesa cotizar el Show de Baladas')">Cotizar Show</button>
                             </div>
                         </div>
                     </div>
@@ -841,28 +927,68 @@
 
             </div>
         </section>
+
+        <!-- FORMULARIO DE COTIZACIÓN -->
+        <section class="seccion-form reveal" id="cotizar">
+            <h2 class="titulo-oro titulo-seccion">Cotiza tu Evento</h2>
+            <p class="subtitulo-seccion">Cuéntanos lo básico y te respondemos por WhatsApp</p>
+            <form class="form-cotiza" id="form-cotiza" onsubmit="enviarCotizacion(event)">
+                <div class="campo">
+                    <label for="cot-nombre">Tu nombre</label>
+                    <input type="text" id="cot-nombre" name="nombre" autocomplete="name" required>
+                </div>
+                <div class="campo">
+                    <label for="cot-tipo">Tipo de evento</label>
+                    <select id="cot-tipo" name="tipo" required>
+                        <option value="">Selecciona…</option>
+                        <option>Boda</option>
+                        <option>XV Años</option>
+                        <option>Graduación</option>
+                        <option>Posada / Evento Navideño</option>
+                        <option>Evento Corporativo</option>
+                        <option>Baby Shower / Bautizo</option>
+                        <option>Otro</option>
+                    </select>
+                </div>
+                <div class="campo">
+                    <label for="cot-fecha">Fecha tentativa</label>
+                    <input type="date" id="cot-fecha" name="fecha" required>
+                </div>
+                <div class="campo">
+                    <label for="cot-invitados">Número de invitados</label>
+                    <input type="number" id="cot-invitados" name="invitados" min="10" max="400" inputmode="numeric" placeholder="Ej. 150" required>
+                </div>
+                <div class="campo completo">
+                    <label for="cot-salon">Salón de interés</label>
+                    <select id="cot-salon" name="salon">
+                        <option value="">Aún no lo sé</option>
+                        <option>Salón Grande (hasta 400)</option>
+                        <option>Salón Chico (hasta 250)</option>
+                        <option>Salón Baby (hasta 230)</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn-dorado"><i class="fab fa-whatsapp" aria-hidden="true"></i> Enviar por WhatsApp</button>
+            </form>
+            <p class="nota-form">Al enviar se abrirá WhatsApp con tus datos ya escritos. No guardamos información en este sitio.</p>
+        </section>
     </div>
 
     <div id="vista-restaurante" class="vista-seccion">
-        <div class="hero" style="height: 60vh; background-image: url('img/parrillada_mixta.jpg'); background-attachment: fixed;">
+        <div class="hero hero-restaurante">
             <div class="overlay" style="background: radial-gradient(circle, rgba(0,0,0,0.45) 0%, rgba(0,0,0,0.85) 100%);"></div>
             <div class="hero-content reveal">
                 <span class="hero-badge">Alta Gastronomía</span>
-                <h2 style="font-size: clamp(2.2rem, 5vw, 3.8rem); background: var(--gradient-oro); -webkit-background-clip: text; -webkit-text-fill-color: transparent; filter: drop-shadow(0 5px 15px black); font-family: var(--fuente-titulo); text-transform: uppercase;">Cocina de la Finca</h2>
+                <h2 class="titulo-oro">Cocina de la Finca</h2>
                 <p style="font-size: 1.15rem; color: #fff; letter-spacing: 2px; font-weight: 300;">Sabores auténticos en un entorno exclusivo</p>
                 <div style="margin-top: 30px;">
-                    <i class="fas fa-chevron-down" style="color: var(--dorado); font-size: 2rem; animation: flotar 2s infinite;"></i>
+                    <i class="fas fa-chevron-down" aria-hidden="true" style="color: var(--dorado); font-size: 2rem; animation: flotar 2s infinite;"></i>
                 </div>
             </div>
         </div>
 
-        <style>
-            @keyframes flotar { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(10px); } }
-        </style>
-
+        <!-- Sección de chefs (sin fotografía) -->
         <section class="quienes-somos reveal" style="background: transparent; border-bottom: none;">
-            <div class="qs-grid">
-                <div class="qs-img"><img src="img/chefs.jpg" alt="Nuestros Chefs en Finca Maldonado"></div>
+            <div class="qs-grid qs-solo">
                 <div class="qs-texto">
                     <h2>Las Manos Detrás del Sabor</h2>
                     <p>En la cocina de Finca Maldonado, creemos que cada platillo debe contar una historia. Nuestro equipo de chefs trabaja en conjunto para fusionar la riqueza de la gastronomía tradicional con la elegancia de la alta cocina.</p>
@@ -877,26 +1003,26 @@
             <div class="promos-grid">
                 <div class="tarjeta-promo">
                     <div class="etiqueta-promo">Mar a Jue</div>
-                    <i class="fas fa-glass-martini-alt"></i>
+                    <i class="fas fa-glass-martini-alt" aria-hidden="true"></i>
                     <h3>2x1 en Cócteles</h3>
                     <p>Disfruta de nuestra coctelería de autor al doble. Válido de martes a jueves para darle un toque especial a tu tarde.</p>
                 </div>
                 <div class="tarjeta-promo">
                     <div class="etiqueta-promo">Cortesía</div>
-                    <i class="fas fa-wine-glass"></i>
+                    <i class="fas fa-wine-glass" aria-hidden="true"></i>
                     <h3>Copa de Bienvenida</h3>
                     <p>Al realizar tu reserva con anticipación por WhatsApp, te recibimos con una copa de vino tinto o blanco de la casa.</p>
                 </div>
                 <div class="tarjeta-promo">
                     <div class="etiqueta-promo">Festejo</div>
-                    <i class="fas fa-birthday-cake"></i>
+                    <i class="fas fa-birthday-cake" aria-hidden="true"></i>
                     <h3>Postre de Cumpleaños</h3>
                     <p>Ven a celebrar tu vuelta al sol con nosotros y el Chef te consentirá con un postre sorpresa de temporada.</p>
                 </div>
             </div>
             <div style="margin-top: 50px;">
-                <a href="https://wa.me/5565796506?text=Hola,%20quisiera%20hacer%20una%20reserva%20en%20el%20restaurante%20y%20aprovechar%20sus%20promociones.%20✨" target="_blank" class="btn-dorado">
-                    <i class="fab fa-whatsapp"></i> Reservar y Aprovechar
+                <a href="https://wa.me/525565796506" data-wa="Hola, quisiera hacer una reserva en el restaurante y aprovechar sus promociones. ✨" target="_blank" rel="noopener" class="btn-dorado">
+                    <i class="fab fa-whatsapp" aria-hidden="true"></i> Reservar y Aprovechar
                 </a>
             </div>
         </section>
@@ -905,91 +1031,92 @@
             <h2 class="titulo-restaurante">Experiencia Culinaria</h2>
             <p class="subtitulo-restaurante">Selección del Chef</p>
             <p class="nota-temporada">Nuestra cocina trabaja con ingredientes frescos de temporada. Contáctanos para consultar disponibilidad del día.</p>
-            
-            <div class="submenu-restaurante">
-                <button class="btn-menu activo" onclick="filtrarMenu('todos', this)">Todos</button>
-                <button class="btn-menu" onclick="filtrarMenu('desayuno', this)">Desayunos</button>
-                <button class="btn-menu" onclick="filtrarMenu('comida', this)">Comidas</button>
-                <button class="btn-menu" onclick="filtrarMenu('bebida', this)">Bebidas</button>
+            <p><span class="horarios-nota"><i class="far fa-clock" aria-hidden="true"></i> Horarios y disponibilidad: confírmalos al reservar por WhatsApp</span></p>
+
+            <div class="submenu-restaurante" role="group" aria-label="Filtrar menú">
+                <button type="button" class="btn-menu activo" aria-pressed="true" onclick="filtrarMenu('todos', this)">Todos</button>
+                <button type="button" class="btn-menu" aria-pressed="false" onclick="filtrarMenu('desayuno', this)">Desayunos</button>
+                <button type="button" class="btn-menu" aria-pressed="false" onclick="filtrarMenu('comida', this)">Comidas</button>
+                <button type="button" class="btn-menu" aria-pressed="false" onclick="filtrarMenu('bebida', this)">Bebidas</button>
             </div>
 
             <div class="menu-grid" id="grid-menu-restaurante">
-                
-                <div class="tarjeta-interactiva categoria-desayuno reveal" onclick="toggleTarjeta(this)">
+
+                <div class="tarjeta-interactiva categoria-desayuno reveal" data-kbd role="button" tabindex="0" aria-expanded="false" onclick="toggleTarjeta(this)">
                     <div class="tarjeta-bg" style="background-image: url('img/desayuno_patron.jpg');"></div>
-                    <div class="icono-touch"><i class="fas fa-hand-pointer"></i></div>
+                    <div class="icono-touch" aria-hidden="true"><i class="fas fa-hand-pointer"></i></div>
                     <div class="tarjeta-overlay">
                         <h3 class="tarjeta-titulo">Desayuno Patrón</h3>
                         <p class="tarjeta-desc">Huevos al gusto en salsa roja martajada, plátanos machos fritos, jamón, chícharos y frijoles refritos.</p>
                     </div>
                 </div>
 
-                <div class="tarjeta-interactiva categoria-desayuno reveal" onclick="toggleTarjeta(this)">
+                <div class="tarjeta-interactiva categoria-desayuno reveal" data-kbd role="button" tabindex="0" aria-expanded="false" onclick="toggleTarjeta(this)">
                     <div class="tarjeta-bg" style="background-image: url('img/omelette_fit.jpg');"></div>
-                    <div class="icono-touch"><i class="fas fa-hand-pointer"></i></div>
+                    <div class="icono-touch" aria-hidden="true"><i class="fas fa-hand-pointer"></i></div>
                     <div class="tarjeta-overlay">
                         <h3 class="tarjeta-titulo">Omelette del Huerto</h3>
                         <p class="tarjeta-desc">Opción ligera con espinacas y hierbas finas. Servido con fruta fresca de temporada, nuez y aguacate.</p>
                     </div>
                 </div>
 
-                <div class="tarjeta-interactiva categoria-desayuno reveal" onclick="toggleTarjeta(this)">
+                <div class="tarjeta-interactiva categoria-desayuno reveal" data-kbd role="button" tabindex="0" aria-expanded="false" onclick="toggleTarjeta(this)">
                     <div class="tarjeta-bg" style="background-image: url('img/enfrijoladas.jpg');"></div>
-                    <div class="icono-touch"><i class="fas fa-hand-pointer"></i></div>
+                    <div class="icono-touch" aria-hidden="true"><i class="fas fa-hand-pointer"></i></div>
                     <div class="tarjeta-overlay">
                         <h3 class="tarjeta-titulo">Enfrijoladas Finca</h3>
                         <p class="tarjeta-desc">Tortillas en crema de frijol artesanal, con chorizo asado, queso fresco, crema y abanico de aguacate.</p>
                     </div>
                 </div>
 
-                <div class="tarjeta-interactiva categoria-comida reveal" onclick="toggleTarjeta(this)">
+                <div class="tarjeta-interactiva categoria-comida reveal" data-kbd role="button" tabindex="0" aria-expanded="false" onclick="toggleTarjeta(this)">
                     <div class="tarjeta-bg" style="background-image: url('img/corte_premium.jpg');"></div>
-                    <div class="icono-touch"><i class="fas fa-hand-pointer"></i></div>
+                    <div class="icono-touch" aria-hidden="true"><i class="fas fa-hand-pointer"></i></div>
                     <div class="tarjeta-overlay">
                         <h3 class="tarjeta-titulo">Corte Premium</h3>
                         <p class="tarjeta-desc">Arrachera marinada al grill, acompañada de elote dulce entero, papas a la francesa y chiles toreados.</p>
                     </div>
                 </div>
 
-                <div class="tarjeta-interactiva categoria-comida reveal" onclick="toggleTarjeta(this)">
+                <div class="tarjeta-interactiva categoria-comida reveal" data-kbd role="button" tabindex="0" aria-expanded="false" onclick="toggleTarjeta(this)">
                     <div class="tarjeta-bg" style="background-image: url('img/parrillada_mixta.jpg');"></div>
-                    <div class="icono-touch"><i class="fas fa-hand-pointer"></i></div>
+                    <div class="icono-touch" aria-hidden="true"><i class="fas fa-hand-pointer"></i></div>
                     <div class="tarjeta-overlay">
                         <h3 class="tarjeta-titulo">Parrillada Norteña</h3>
                         <p class="tarjeta-desc">La favorita para compartir. Carne asada al carbón con cebollitas cambray, nopales y guarniciones.</p>
                     </div>
                 </div>
 
-                <div class="tarjeta-interactiva categoria-bebida reveal" onclick="toggleTarjeta(this)">
+                <div class="tarjeta-interactiva categoria-bebida reveal" data-kbd role="button" tabindex="0" aria-expanded="false" onclick="toggleTarjeta(this)">
                     <div class="tarjeta-bg" style="background-image: url('img/jarra_clericot.jpg');"></div>
-                    <div class="icono-touch"><i class="fas fa-hand-pointer"></i></div>
+                    <div class="icono-touch" aria-hidden="true"><i class="fas fa-hand-pointer"></i></div>
                     <div class="tarjeta-overlay">
                         <h3 class="tarjeta-titulo">Jarra de Clericot</h3>
                         <p class="tarjeta-desc">Mezcla especial de vino tinto joven con trozos de manzana, melón y frutas frescas de temporada.</p>
                     </div>
                 </div>
-                
-                <div class="tarjeta-interactiva categoria-bebida reveal" onclick="toggleTarjeta(this)">
+
+                <div class="tarjeta-interactiva categoria-bebida reveal" data-kbd role="button" tabindex="0" aria-expanded="false" onclick="toggleTarjeta(this)">
                     <div class="tarjeta-bg" style="background-image: url('img/carajillo.jpg');"></div>
-                    <div class="icono-touch"><i class="fas fa-hand-pointer"></i></div>
+                    <div class="icono-touch" aria-hidden="true"><i class="fas fa-hand-pointer"></i></div>
                     <div class="tarjeta-overlay">
                         <h3 class="tarjeta-titulo">Carajillo Shakeado</h3>
                         <p class="tarjeta-desc">Digestivo perfecto. Licor 43 shakeado con hielo y una carga de espresso recién extraído.</p>
                     </div>
                 </div>
 
-                <div class="tarjeta-interactiva categoria-bebida reveal" onclick="toggleTarjeta(this)">
+                <div class="tarjeta-interactiva categoria-bebida reveal" data-kbd role="button" tabindex="0" aria-expanded="false" onclick="toggleTarjeta(this)">
                     <div class="tarjeta-bg" style="background-image: url('img/coctel_azul.jpg');"></div>
-                    <div class="icono-touch"><i class="fas fa-hand-pointer"></i></div>
+                    <div class="icono-touch" aria-hidden="true"><i class="fas fa-hand-pointer"></i></div>
                     <div class="tarjeta-overlay">
                         <h3 class="tarjeta-titulo">Blue Mystique</h3>
                         <p class="tarjeta-desc">Infusión refrescante color azul profundo con notas cítricas, menta fresca y granos de café.</p>
                     </div>
                 </div>
 
-                <div class="tarjeta-interactiva categoria-bebida reveal" onclick="toggleTarjeta(this)">
+                <div class="tarjeta-interactiva categoria-bebida reveal" data-kbd role="button" tabindex="0" aria-expanded="false" onclick="toggleTarjeta(this)">
                     <div class="tarjeta-bg" style="background-image: url('img/frappe_rojo.jpg');"></div>
-                    <div class="icono-touch"><i class="fas fa-hand-pointer"></i></div>
+                    <div class="icono-touch" aria-hidden="true"><i class="fas fa-hand-pointer"></i></div>
                     <div class="tarjeta-overlay">
                         <h3 class="tarjeta-titulo">Frappé Frutos Rojos</h3>
                         <p class="tarjeta-desc">Escarchado con chamoy y miguelito, una explosión helada de fresas naturales.</p>
@@ -997,313 +1124,448 @@
                 </div>
 
             </div>
-            <p style="text-align: center; color: var(--dorado-light); font-size: 0.9rem; margin-top: 20px;"><i class="fas fa-hand-pointer"></i> Toca las tarjetas para descubrir los ingredientes</p>
-            <div style="margin-top: 40px;">
-                <a href="https://wa.me/5565796506?text=Hola,%20me%20gustaría%20saber%20si%20tienen%20disponibilidad%20en%20el%20restaurante%20para%20probar%20su%20menú.%20🍽️" target="_blank" class="btn-dorado">Cotizar Reserva Especial</a>
-            </div>
+            <p style="text-align: center; color: var(--dorado-light); font-size: 0.9rem; margin-top: 20px;"><i class="fas fa-hand-pointer" aria-hidden="true"></i> Toca las tarjetas para descubrir los ingredientes</p>
+        </section>
+
+        <!-- FORMULARIO DE RESERVA DEL RESTAURANTE -->
+        <section class="seccion-form-interna reveal" id="reservar">
+            <h2 class="titulo-oro titulo-seccion">Reserva tu Mesa</h2>
+            <p class="subtitulo-seccion">Te confirmamos disponibilidad por WhatsApp</p>
+            <form class="form-cotiza" id="form-reserva" onsubmit="enviarReserva(event)">
+                <div class="campo completo">
+                    <label for="res-nombre">Tu nombre</label>
+                    <input type="text" id="res-nombre" name="nombre" autocomplete="name" required>
+                </div>
+                <div class="campo">
+                    <label for="res-fecha">Fecha</label>
+                    <input type="date" id="res-fecha" name="fecha" required>
+                </div>
+                <div class="campo">
+                    <label for="res-hora">Hora aproximada</label>
+                    <input type="time" id="res-hora" name="hora" required>
+                </div>
+                <div class="campo completo">
+                    <label for="res-personas">Número de personas</label>
+                    <input type="number" id="res-personas" name="personas" min="1" max="60" inputmode="numeric" placeholder="Ej. 4" required>
+                </div>
+                <button type="submit" class="btn-dorado"><i class="fab fa-whatsapp" aria-hidden="true"></i> Reservar por WhatsApp</button>
+            </form>
         </section>
     </div>
 
     <div id="vista-resenas" class="vista-seccion">
-        <section class="seccion-resenas-integrada reveal" style="min-height: 85vh; display: flex; flex-direction: column; justify-content: center;">
-            <h2 style="font-family: var(--fuente-titulo); background: var(--gradient-oro); -webkit-background-clip: text; -webkit-text-fill-color: transparent; font-size: 2.6rem; text-transform: uppercase; margin-bottom: 10px;">Lo que dicen de nosotros</h2>
+        <section class="seccion-resenas-integrada reveal">
+            <h2 class="titulo-oro" style="font-size: 2.6rem; text-transform: uppercase; margin-bottom: 10px;">Lo que dicen de nosotros</h2>
             <p style="color: var(--gris-texto); letter-spacing: 2px; text-transform: uppercase; margin-bottom: 45px;">Experiencias reales de nuestros clientes</p>
-            
+
             <div class="unique-client-carousel">
                 <div class="carousel-wrapper">
-                    <div class="carousel-track">
-                        <div class="carousel-item">
-                            <div class="review-card">
-                                <p class="review-text">"Maravillosa! Si están pensando en un lugar accesible, bonito, elegante, con la mejor atención, Finca Maldonado es la opción, todo el staff es increíblemente atento..."</p>
-                                <div class="reviewer-info">
-                                    <span class="reviewer-name">Gisela</span>
-                                    <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="carousel-item">
-                            <div class="review-card">
-                                <p class="review-text">"El lugar es muy bonito, la comida estuvo rica y muy accesibles, la atención de Raquel fue excepcional para nuestra celebración. Súper recomendados."</p>
-                                <div class="reviewer-info">
-                                    <span class="reviewer-name">Belem</span>
-                                    <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="carousel-item">
-                            <div class="review-card">
-                                <p class="review-text">"Mi boda fue un día increíble sin preocupaciones. No tuvimos que preocuparnos por nada, desde los meseros hasta los administradores excelente servicio."</p>
-                                <div class="reviewer-info">
-                                    <span class="reviewer-name">Anahi</span>
-                                    <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="carousel-item">
-                            <div class="review-card">
-                                <p class="review-text">"Excelente servicio. Un servicio muy bueno, meseros excelentes, comida rica. En realidad todo estuvo muy muy bien para nuestro evento."</p>
-                                <div class="reviewer-info">
-                                    <span class="reviewer-name">Fernanda</span>
-                                    <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="carousel-item">
-                            <div class="review-card">
-                                <p class="review-text">"Sueño realizado. Excelente servicio. Cumple las expectativas. Calidad excelente en comida y un precio bastante justo. Totalmente agradecidos."</p>
-                                <div class="reviewer-info">
-                                    <span class="reviewer-name">Cristel</span>
-                                    <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="carousel-item">
-                            <div class="review-card">
-                                <p class="review-text">"Maravillosa! Si están pensando en un lugar accesible, bonito, elegante, con la mejor atención, Finca Maldonado es la opción, todo el staff es increíblemente atento..."</p>
-                                <div class="reviewer-info">
-                                    <span class="reviewer-name">Gisela</span>
-                                    <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="carousel-item">
-                            <div class="review-card">
-                                <p class="review-text">"El lugar es muy bonito, la comida estuvo rica y muy accesibles, la atención de Raquel fue excepcional para nuestra celebración. Súper recomendados."</p>
-                                <div class="reviewer-info">
-                                    <span class="reviewer-name">Belem</span>
-                                    <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="carousel-item">
-                            <div class="review-card">
-                                <p class="review-text">"Mi boda fue un día increíble sin preocupaciones. No tuvimos que preocuparnos por nada, desde los meseros hasta los administradores excelente servicio."</p>
-                                <div class="reviewer-info">
-                                    <span class="reviewer-name">Anahi</span>
-                                    <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="carousel-item">
-                            <div class="review-card">
-                                <p class="review-text">"Excelente servicio. Un servicio muy bueno, meseros excelentes, comida rica. En realidad todo estuvo muy muy bien para nuestro evento."</p>
-                                <div class="reviewer-info">
-                                    <span class="reviewer-name">Fernanda</span>
-                                    <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="carousel-item">
-                            <div class="review-card">
-                                <p class="review-text">"Sueño realizado. Excelente servicio. Cumple las expectativas. Calidad excelente en comida y un precio bastante justo. Totalmente agradecidos."</p>
-                                <div class="reviewer-info">
-                                    <span class="reviewer-name">Cristel</span>
-                                    <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
+                    <!-- Las reseñas se generan desde el arreglo RESENAS en el script (se duplican solas para el loop) -->
+                    <div class="carousel-track" id="carousel-track"></div>
                 </div>
                 <div class="fade-overlay left"></div>
                 <div class="fade-overlay right"></div>
             </div>
-            
+
             <div>
-                <a href="https://www.google.com/search?q=finca+maldonado#lrd=0x85d1e2e42a988d8b:0x5f0a00df8281c5f,1" target="_blank" class="btn-dorado" style="margin-top: 35px;">
-                    <i class="fab fa-google"></i> Ver más reseñas en Google
+                <a href="https://www.google.com/search?q=finca+maldonado#lrd=0x85d1e2e42a988d8b:0x5f0a00df8281c5f,1" target="_blank" rel="noopener" class="btn-dorado" style="margin-top: 35px;">
+                    <i class="fab fa-google" aria-hidden="true"></i> Ver más reseñas en Google
                 </a>
             </div>
         </section>
     </div>
+    </main>
 
     <section class="ubicacion-section reveal">
         <h2>Cómo Llegar</h2>
         <p style="color: var(--gris-texto); letter-spacing: 1.5px;">Te esperamos en el corazón de Cuautitlán</p>
-        <div class="contenedor-mapa"><iframe width="100%" height="450" style="border:0" loading="lazy" allowfullscreen src="https://maps.google.com/maps?q=Finca+Maldonado+Cuautitlan+San+Blas&t=&z=15&ie=UTF8&iwloc=&output=embed"></iframe></div>
+        <div class="contenedor-mapa"><iframe title="Mapa de ubicación de Finca Maldonado" width="100%" height="450" style="border:0" loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=Finca+Maldonado+Cuautitlan+San+Blas&t=&z=15&ie=UTF8&iwloc=&output=embed"></iframe></div>
         <div class="datos-direccion">
-            <p style="font-size: 1.05rem; color: var(--gris-texto);"><i class="fas fa-map-marker-alt" style="color:var(--dorado); margin-right: 6px;"></i> C. 29 Mz. 5 Lt. 11, San Blas I, Cuautitlán</p>
-            <a href="https://www.google.com/maps?q=C.+29+Mz.+5+Lt.+11,+San+Blas+I,+Cuautitlán" target="_blank" class="btn-dorado" style="font-size: 0.8rem; padding: 12px 32px; margin-top: 22px;"><i class="fas fa-location-arrow"></i> Abrir en GPS</a>
+            <p style="font-size: 1.05rem; color: var(--gris-texto);"><i class="fas fa-map-marker-alt" aria-hidden="true" style="color:var(--dorado); margin-right: 6px;"></i> C. 29 Mz. 5 Lt. 11, San Blas I, Cuautitlán</p>
+            <a href="https://www.google.com/maps?q=C.+29+Mz.+5+Lt.+11,+San+Blas+I,+Cuautitlán" target="_blank" rel="noopener" class="btn-dorado" style="font-size: 0.8rem; padding: 12px 32px; margin-top: 22px;"><i class="fas fa-location-arrow" aria-hidden="true"></i> Abrir en GPS</a>
         </div>
     </section>
 
     <footer>
         <div class="social-icons">
-            <a href="https://www.facebook.com/fincamaldonad" target="_blank"><i class="fab fa-facebook-f"></i></a>
-            <a href="https://www.instagram.com/finca_maldonado_salon/" target="_blank"><i class="fab fa-instagram"></i></a>
-            <a href="https://www.tiktok.com/@fincamaldonado" target="_blank"><i class="fab fa-tiktok"></i></a>
+            <!-- Verifica que esta URL de Facebook sea correcta (¿falta una "o" al final de "fincamaldonad"?) -->
+            <a href="https://www.facebook.com/fincamaldonad" target="_blank" rel="noopener" aria-label="Facebook de Finca Maldonado"><i class="fab fa-facebook-f" aria-hidden="true"></i></a>
+            <a href="https://www.instagram.com/finca_maldonado_salon/" target="_blank" rel="noopener" aria-label="Instagram de Finca Maldonado"><i class="fab fa-instagram" aria-hidden="true"></i></a>
+            <a href="https://www.tiktok.com/@fincamaldonado" target="_blank" rel="noopener" aria-label="TikTok de Finca Maldonado"><i class="fab fa-tiktok" aria-hidden="true"></i></a>
         </div>
-        <p>FINCA MALDONADO © 2026 | TODOS LOS DERECHOS RESERVADOS</p>
+        <p>FINCA MALDONADO © <span id="anio-footer">2026</span> | TODOS LOS DERECHOS RESERVADOS</p>
     </footer>
 
     <script>
-        // --- PRELOADER ---
-        window.addEventListener("load", function() {
-            const preloader = document.getElementById("preloader");
-            preloader.style.opacity = "0";
-            setTimeout(function() { preloader.style.display = "none"; }, 500);
-        });
+        // =========================================================
+        //  CONFIGURACIÓN (edita aquí)
+        // =========================================================
+        const WA_TEL = "525565796506"; // 52 + lada + número
 
-        // --- EFECTO DE DESTELLOS / COPOS NAVIDEÑOS ---
-        function crearDestellosNavidenos() {
+        const RESENAS = [
+            { t: "Maravillosa! Si están pensando en un lugar accesible, bonito, elegante, con la mejor atención, Finca Maldonado es la opción, todo el staff es increíblemente atento...", n: "Gisela" },
+            { t: "El lugar es muy bonito, la comida estuvo rica y muy accesibles, la atención de Raquel fue excepcional para nuestra celebración. Súper recomendados.", n: "Belem" },
+            { t: "Mi boda fue un día increíble sin preocupaciones. No tuvimos que preocuparnos por nada, desde los meseros hasta los administradores excelente servicio.", n: "Anahi" },
+            { t: "Excelente servicio. Un servicio muy bueno, meseros excelentes, comida rica. En realidad todo estuvo muy muy bien para nuestro evento.", n: "Fernanda" },
+            { t: "Sueño realizado. Excelente servicio. Cumple las expectativas. Calidad excelente en comida y un precio bastante justo. Totalmente agradecidos.", n: "Cristel" }
+        ];
+
+        const fotosSalones = {
+            'grande': ['img/salongrande.jpg', 'img/salongrande2.jpg', 'img/salongrande3.jpg', 'img/salongrande4.jpg', 'img/salongrande5.jpg'],
+            'chico':  ['img/salonchico.jpg', 'img/salonchico2.jpg', 'img/salonchico3.jpg', 'img/salonchico4.jpg', 'img/salonchico5.jpg'],
+            'baby':   ['img/salonbaby.jpg', 'img/salonbaby2.jpg', 'img/salonbaby3.jpg', 'img/salonbaby4.jpg', 'img/salonbaby5.jpg', 'img/salonbaby6.jpg']
+        };
+
+        const imagenesPortada = [
+            'img/salongrande.jpg', 'img/salonchico.jpg', 'img/salonbaby.jpg', 'img/salongrande2.jpg', 'img/salonbaby2.jpg'
+        ];
+
+        const TITULOS = {
+            eventos: 'Salón Finca Maldonado | Elegancia para tus Eventos',
+            restaurante: 'Restaurante | Finca Maldonado',
+            resenas: 'Reseñas de Clientes | Finca Maldonado'
+        };
+
+        const reducirMovimiento = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        // =========================================================
+        //  WHATSAPP
+        // =========================================================
+        const HOY = new Date();
+        const ANIO = HOY.getFullYear();
+        const MES = HOY.getMonth();   // 0 = enero
+        const DIA = HOY.getDate();
+        // Graduaciones: de septiembre en adelante se cotiza para el año siguiente
+        const ANIO_GRAD = MES >= 8 ? ANIO + 1 : ANIO;
+
+        function waURL(msg) {
+            return 'https://wa.me/' + WA_TEL + '?text=' + encodeURIComponent(String(msg).replace('{ANIO}', ANIO_GRAD));
+        }
+        function abrirWA(msg) { window.open(waURL(msg), '_blank', 'noopener'); }
+        function abrirShowWhatsApp(event, mensaje) { event.stopPropagation(); abrirWA(mensaje); }
+
+        // Enlaces <a data-wa="mensaje"> -> se les arma el href con el mensaje codificado
+        document.querySelectorAll('a[data-wa]').forEach(function (a) { a.href = waURL(a.dataset.wa); });
+
+        function cotizarSalon(nombreSalon) {
+            abrirWA('¡Hola Finca Maldonado! 👋\n\nVi su página web y me encantó el *' + nombreSalon + '*.\nQuisiera saber disponibilidad y precios para un evento:\n\n• Tipo de evento:\n• Fecha tentativa:\n• Número de invitados:\n\n¡Gracias! ✨');
+        }
+
+        // =========================================================
+        //  FORMULARIOS
+        // =========================================================
+        function fechaLegible(iso) {
+            const p = (iso || '').split('-');
+            return p.length === 3 ? p[2] + '/' + p[1] + '/' + p[0] : iso;
+        }
+        function enviarCotizacion(e) {
+            e.preventDefault();
+            const f = e.target;
+            let msg = '¡Hola Finca Maldonado! 👋\n\nQuisiera cotizar un evento:\n\n' +
+                '• Nombre: ' + f.nombre.value.trim() + '\n' +
+                '• Tipo de evento: ' + f.tipo.value + '\n' +
+                '• Fecha tentativa: ' + fechaLegible(f.fecha.value) + '\n' +
+                '• Invitados: ' + f.invitados.value + '\n' +
+                '• Salón de interés: ' + (f.salon.value || 'Aún no lo sé') + '\n\n¡Gracias! ✨';
+            abrirWA(msg);
+        }
+        function enviarReserva(e) {
+            e.preventDefault();
+            const f = e.target;
+            let msg = 'Hola, quisiera reservar una mesa en el restaurante 🍽️\n\n' +
+                '• Nombre: ' + f.nombre.value.trim() + '\n' +
+                '• Fecha: ' + fechaLegible(f.fecha.value) + '\n' +
+                '• Hora aproximada: ' + f.hora.value + '\n' +
+                '• Personas: ' + f.personas.value + '\n\n¡Gracias! ✨';
+            abrirWA(msg);
+        }
+        (function fechaMinima() {
+            const iso = HOY.getFullYear() + '-' + String(HOY.getMonth() + 1).padStart(2, '0') + '-' + String(HOY.getDate()).padStart(2, '0');
+            ['cot-fecha', 'res-fecha'].forEach(function (id) { const el = document.getElementById(id); if (el) el.min = iso; });
+        })();
+
+        // =========================================================
+        //  PRELOADER (con respaldo de 3 s)
+        // =========================================================
+        let preloaderOculto = false;
+        function ocultarPreloader() {
+            if (preloaderOculto) return;
+            preloaderOculto = true;
+            const p = document.getElementById('preloader');
+            p.style.opacity = '0';
+            setTimeout(function () { p.style.display = 'none'; }, 500);
+        }
+        window.addEventListener('load', ocultarPreloader);
+        setTimeout(ocultarPreloader, 3000);
+
+        // =========================================================
+        //  TEMPORADA NAVIDEÑA AUTOMÁTICA (15 nov – 6 ene)
+        // =========================================================
+        const enTemporadaNavidad = (MES === 10 && DIA >= 15) || MES === 11 || (MES === 0 && DIA <= 6);
+
+        (function aplicarTemporada() {
+            const bar = document.getElementById('top-bar');
+            const banner = document.getElementById('banner-navidad-wrap');
+            if (enTemporadaNavidad) {
+                document.getElementById('anio-navidad').textContent = (MES === 0 ? ANIO - 1 : ANIO);
+            } else {
+                const anioAgenda = MES >= 10 ? ANIO + 1 : ANIO;
+                bar.classList.add('normal');
+                bar.innerHTML = '✨ <span>AGENDA ' + anioAgenda + ' ABIERTA :</span> BODAS, XV AÑOS, GRADUACIONES Y EVENTOS CORPORATIVOS ✨';
+                if (banner) banner.style.display = 'none';
+            }
+            document.getElementById('anio-footer').textContent = ANIO;
+        })();
+
+        // Destellos / copos (solo en temporada y sin "movimiento reducido")
+        (function crearDestellosNavidenos() {
+            if (!enTemporadaNavidad || reducirMovimiento) return;
             const contenedor = document.getElementById('fondo-estrellas');
             const simbolos = ['❄', '✦', '•', '✧'];
-            const cantidad = 22;
-
+            const cantidad = window.innerWidth < 768 ? 12 : 22;
             for (let i = 0; i < cantidad; i++) {
-                let copo = document.createElement('div');
+                const copo = document.createElement('div');
                 copo.className = 'snowflake';
-                copo.innerText = simbolos[Math.floor(Math.random() * simbolos.length)];
+                copo.textContent = simbolos[Math.floor(Math.random() * simbolos.length)];
                 copo.style.left = Math.random() * 100 + 'vw';
                 copo.style.fontSize = (Math.random() * 12 + 8) + 'px';
                 copo.style.animationDuration = (Math.random() * 12 + 10) + 's';
                 copo.style.animationDelay = (Math.random() * 10) + 's';
                 contenedor.appendChild(copo);
             }
-        }
-        crearDestellosNavidenos();
+        })();
 
-        // --- MENU ---
+        // =========================================================
+        //  MENÚ Y VISTAS (con URL #restaurante / #resenas y título)
+        // =========================================================
         function toggleMenu() {
-            document.getElementById("navMenu").classList.toggle("active");
-        }
-        function cambiarVista(vista, btn) {
-            document.querySelectorAll('.vista-seccion').forEach(function(el) { el.classList.remove('vista-activa'); });
-            document.querySelectorAll('.btn-star').forEach(function(el) { el.classList.remove('activo'); });
-            document.getElementById('vista-' + vista).classList.add('vista-activa');
-            btn.classList.add('activo');
-            if(window.innerWidth <= 768) { toggleMenu(); }
-            window.scrollTo({ top: 0, behavior: 'smooth' });
+            const menu = document.getElementById('navMenu');
+            const abierto = menu.classList.toggle('active');
+            const h = document.getElementById('hamburger');
+            h.setAttribute('aria-expanded', abierto ? 'true' : 'false');
+            h.setAttribute('aria-label', abierto ? 'Cerrar menú' : 'Abrir menú');
         }
 
-        // --- GALERIA SALONES ---
-        const fotosSalones = {
-            'grande': [
-                'img/salongrande.jpg', 
-                'img/salongrande2.jpg', 
-                'img/salongrande3.jpg', 
-                'img/salongrande4.jpg', 
-                'img/salongrande5.jpg'
-            ],
-            'chico': [
-                'img/salonchico.jpg', 
-                'img/salonchico2.jpg', 
-                'img/salonchico3.jpg', 
-                'img/salonchico4.jpg', 
-                'img/salonchico5.jpg'
-            ],
-            'baby': [
-                'img/salonbaby.jpg', 
-                'img/salonbaby2.jpg', 
-                'img/salonbaby3.jpg', 
-                'img/salonbaby4.jpg', 
-                'img/salonbaby5.jpg', 
-                'img/salonbaby6.jpg'
-            ]
-        };
+        function cambiarVista(vista, noScroll) {
+            const destino = document.getElementById('vista-' + vista);
+            if (!destino) return;
+            document.querySelectorAll('.vista-seccion').forEach(function (el) { el.classList.remove('vista-activa'); });
+            document.querySelectorAll('.btn-star').forEach(function (el) {
+                const activo = el.dataset.vista === vista;
+                el.classList.toggle('activo', activo);
+                if (activo) el.setAttribute('aria-current', 'page'); else el.removeAttribute('aria-current');
+            });
+            destino.classList.add('vista-activa');
+            if (document.getElementById('navMenu').classList.contains('active')) toggleMenu();
+            document.title = TITULOS[vista] || TITULOS.eventos;
+            try { history.replaceState(null, '', vista === 'eventos' ? location.pathname + location.search : '#' + vista); } catch (e) {}
+            if (!noScroll) window.scrollTo({ top: 0, behavior: reducirMovimiento ? 'auto' : 'smooth' });
+            // Activa las animaciones de las secciones que acaban de aparecer
+            setTimeout(reveal, 60);
+            setTimeout(reveal, 400);
+        }
+
+        window.addEventListener('hashchange', function () {
+            const h = location.hash.replace('#', '');
+            if (h === 'restaurante' || h === 'resenas') cambiarVista(h);
+        });
+
+        // =========================================================
+        //  GALERÍA DE SALONES (flechas, puntos y swipe)
+        // =========================================================
         const indicesFotos = { 'grande': 0, 'chico': 0, 'baby': 0 };
+
+        function pintarPuntos(salon) {
+            const cont = document.getElementById('puntos-' + salon);
+            if (!cont) return;
+            const total = fotosSalones[salon].length;
+            if (cont.children.length !== total) {
+                cont.innerHTML = '';
+                for (let i = 0; i < total; i++) cont.appendChild(document.createElement('span'));
+            }
+            Array.prototype.forEach.call(cont.children, function (p, i) { p.classList.toggle('on', i === indicesFotos[salon]); });
+        }
+
+        function moverFotoSalon(salon, direccion) {
+            const arr = fotosSalones[salon];
+            indicesFotos[salon] = (indicesFotos[salon] + direccion + arr.length) % arr.length;
+            document.getElementById('img-' + salon).src = arr[indicesFotos[salon]];
+            pintarPuntos(salon);
+        }
 
         function cambiarFotoSalon(salon, direccion, event) {
             event.stopPropagation();
-            let arr = fotosSalones[salon];
-            indicesFotos[salon] += direccion;
-            if(indicesFotos[salon] >= arr.length) indicesFotos[salon] = 0;
-            if(indicesFotos[salon] < 0) indicesFotos[salon] = arr.length - 1;
-            document.getElementById('img-' + salon).src = arr[indicesFotos[salon]];
+            moverFotoSalon(salon, direccion);
         }
 
-        // --- COTIZAR DIRECTO ---
-        function cotizarSalon(nombreSalon) {
-            const telefono = "5565796506";
-            let msg = `¡Hola Finca Maldonado! 👋
+        Object.keys(fotosSalones).forEach(pintarPuntos);
 
-Vi su página web y me encantó el *${nombreSalon}*.
-Quisiera saber disponibilidad y precios para un evento. ¡Gracias! ✨`;
-            window.open(`https://wa.me/${telefono}?text=${encodeURIComponent(msg)}`, '_blank');
-        }
+        // Swipe táctil
+        document.querySelectorAll('.img-container[data-salon]').forEach(function (cont) {
+            let x0 = null;
+            cont.addEventListener('touchstart', function (e) { x0 = e.changedTouches[0].clientX; }, { passive: true });
+            cont.addEventListener('touchend', function (e) {
+                if (x0 === null) return;
+                const dx = e.changedTouches[0].clientX - x0;
+                x0 = null;
+                if (Math.abs(dx) > 40) moverFotoSalon(cont.dataset.salon, dx < 0 ? 1 : -1);
+            }, { passive: true });
+        });
 
-        // --- FUNCION PARA ABRIR WHATSAPP DESDE TARJETAS DE SHOWS ---
-        function abrirShowWhatsApp(event, mensaje) {
-            event.stopPropagation();
-            const telefono = "5565796506";
-            window.open(`https://wa.me/${telefono}?text=${encodeURIComponent(mensaje)}`, '_blank');
-        }
-
-        // --- FUNCIONES RESTAURANTE ---
+        // =========================================================
+        //  RESTAURANTE
+        // =========================================================
         function toggleTarjeta(elemento) {
             const estaActiva = elemento.classList.contains('activa');
-            document.querySelectorAll('.tarjeta-interactiva').forEach(t => t.classList.remove('activa'));
-            if (!estaActiva) { elemento.classList.add('activa'); }
+            document.querySelectorAll('.tarjeta-interactiva').forEach(function (t) {
+                t.classList.remove('activa');
+                t.setAttribute('aria-expanded', 'false');
+            });
+            if (!estaActiva) {
+                elemento.classList.add('activa');
+                elemento.setAttribute('aria-expanded', 'true');
+            }
         }
 
         function filtrarMenu(categoria, botonClickeado) {
             const tarjetas = document.querySelectorAll('.tarjeta-interactiva');
-            const botones = document.querySelectorAll('.btn-menu');
-            botones.forEach(btn => btn.classList.remove('activo'));
-            if (botonClickeado) { botonClickeado.classList.add('activo'); }
-            
-            tarjetas.forEach(tarjeta => {
+            document.querySelectorAll('.btn-menu').forEach(function (btn) {
+                btn.classList.remove('activo');
+                btn.setAttribute('aria-pressed', 'false');
+            });
+            if (botonClickeado) {
+                botonClickeado.classList.add('activo');
+                botonClickeado.setAttribute('aria-pressed', 'true');
+            }
+            tarjetas.forEach(function (tarjeta) {
                 if (categoria === 'todos' || tarjeta.classList.contains('categoria-' + categoria)) {
                     tarjeta.style.display = 'block';
-                    setTimeout(() => { tarjeta.style.opacity = '1'; tarjeta.style.transform = 'scale(1)'; }, 50);
+                    setTimeout(function () { tarjeta.style.opacity = '1'; tarjeta.style.transform = 'scale(1)'; }, 50);
                 } else {
                     tarjeta.style.opacity = '0';
                     tarjeta.style.transform = 'scale(0.8)';
-                    setTimeout(() => { tarjeta.style.display = 'none'; }, 300);
+                    setTimeout(function () { tarjeta.style.display = 'none'; }, 300);
                 }
             });
         }
 
-        // --- LIGHTBOX 3D ---
+        // =========================================================
+        //  LIGHTBOX (cierra con clic fuera, botón ×, o tecla Esc)
+        // =========================================================
+        let focoPrevio = null;
         function abrirFoto(elemento) {
             const img = elemento.querySelector('img');
             const visor = document.getElementById('visor-lightbox');
-            const imgAmpliada = document.getElementById('img-ampliada');
-            imgAmpliada.src = img.src;
+            const ampliada = document.getElementById('img-ampliada');
+            ampliada.src = img.src;
+            ampliada.alt = img.alt || 'Vista ampliada';
+            focoPrevio = document.activeElement;
             visor.style.display = 'flex';
+            document.getElementById('cerrar-visor').focus();
         }
-        function cerrarFoto() { document.getElementById('visor-lightbox').style.display = 'none'; }
-        document.getElementById('visor-lightbox').addEventListener('click', function(event) {
-            if (event.target !== document.getElementById('img-ampliada')) { cerrarFoto(); }
+        function cerrarFoto() {
+            document.getElementById('visor-lightbox').style.display = 'none';
+            if (focoPrevio && focoPrevio.focus) focoPrevio.focus();
+        }
+        document.getElementById('visor-lightbox').addEventListener('click', function (event) {
+            if (event.target !== document.getElementById('img-ampliada')) cerrarFoto();
+        });
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape' && document.getElementById('visor-lightbox').style.display === 'flex') cerrarFoto();
         });
 
-        // --- FUNCIÓN PARA VOLTEAR TARJETAS DE SHOWS ---
+        // =========================================================
+        //  TARJETAS DE SHOWS (flip) Y ACCESO CON TECLADO
+        // =========================================================
         function voltearTarjeta(event, tarjeta) {
-            if(event.target.tagName.toLowerCase() === 'button' || event.target.tagName.toLowerCase() === 'a' || event.target.closest('button')) {
-                return;
-            }
+            if (event.target.closest('button') || event.target.closest('a')) return;
             tarjeta.classList.toggle('flipped');
         }
+        // Enter / Espacio activan los elementos con data-kbd
+        document.addEventListener('keydown', function (e) {
+            if ((e.key === 'Enter' || e.key === ' ') && e.target.hasAttribute && e.target.hasAttribute('data-kbd') && e.target === document.activeElement) {
+                e.preventDefault();
+                e.target.click();
+            }
+        });
 
-        // --- ANIMACIONES ON SCROLL ---
+        // =========================================================
+        //  RESEÑAS (se generan y se duplican por JS para el loop)
+        // =========================================================
+        (function pintarResenas() {
+            const track = document.getElementById('carousel-track');
+            const estrellas = '<i class="fas fa-star"></i>'.repeat(5);
+            function pasada(oculta) {
+                return RESENAS.map(function (r) {
+                    return '<div class="carousel-item"' + (oculta ? ' aria-hidden="true"' : '') + '>' +
+                        '<div class="review-card">' +
+                        '<p class="review-text">“' + r.t + '”</p>' +
+                        '<div class="reviewer-info"><span class="reviewer-name">' + r.n + '</span>' +
+                        '<div class="stars" role="img" aria-label="5 de 5 estrellas">' + estrellas + '</div></div>' +
+                        '</div></div>';
+                }).join('');
+            }
+            track.innerHTML = pasada(false) + pasada(true);
+        })();
+
+        // =========================================================
+        //  ANIMACIONES AL HACER SCROLL
+        // =========================================================
         function reveal() {
-            var reveals = document.querySelectorAll(".reveal");
-            for (var i = 0; i < reveals.length; i++) {
-                var windowHeight = window.innerHeight;
-                var elementTop = reveals[i].getBoundingClientRect().top;
-                var elementVisible = 150;
-                if (elementTop < windowHeight - elementVisible) { reveals[i].classList.add("active"); }
+            const reveals = document.querySelectorAll('.reveal');
+            const alto = window.innerHeight;
+            for (let i = 0; i < reveals.length; i++) {
+                const r = reveals[i].getBoundingClientRect();
+                if (r.top < alto - 150 && (r.height > 0 || r.width > 0)) reveals[i].classList.add('active');
             }
         }
-        window.addEventListener("scroll", reveal); 
+        window.addEventListener('scroll', reveal, { passive: true });
+        window.addEventListener('resize', reveal);
         reveal();
 
-        const imagenesPortada = [
-            'img/salongrande.jpg', 
-            'img/salonchico.jpg', 
-            'img/salonbaby.jpg',
-            'img/salongrande2.jpg',
-            'img/salonbaby2.jpg'
-        ];
-        function cambiarPortadaAleatoria() { 
-            const hero = document.getElementById('hero-principal'); 
-            if(hero) { 
-                const indice = Math.floor(Math.random() * imagenesPortada.length); 
-                hero.style.backgroundImage = `url('${imagenesPortada[indice]}')`; 
-            } 
+        // =========================================================
+        //  PORTADA ROTATIVA (secuencial + precarga)
+        // =========================================================
+        let idxPortada = 0;
+        function mostrarPortada() {
+            const hero = document.getElementById('hero-principal');
+            if (hero) hero.style.backgroundImage = "url('" + imagenesPortada[idxPortada] + "')";
         }
-        cambiarPortadaAleatoria();
-        setInterval(cambiarPortadaAleatoria, 8000);
+        function siguientePortada() {
+            if (document.hidden || reducirMovimiento) return;
+            idxPortada = (idxPortada + 1) % imagenesPortada.length;
+            mostrarPortada();
+        }
+        window.addEventListener('load', function () {
+            imagenesPortada.forEach(function (src) { const i = new Image(); i.src = src; });
+        });
+        mostrarPortada();
+        setInterval(siguientePortada, 8000);
+
+        // =========================================================
+        //  AVISO FLOTANTE DE WHATSAPP
+        // =========================================================
+        function cerrarWaTip() {
+            document.getElementById('wa-tip').classList.remove('visible');
+            try { sessionStorage.setItem('waTipVisto', '1'); } catch (e) {}
+        }
+        (function iniciarWaTip() {
+            let visto = false;
+            try { visto = sessionStorage.getItem('waTipVisto') === '1'; } catch (e) {}
+            if (visto) return;
+            setTimeout(function () {
+                document.getElementById('wa-tip').classList.add('visible');
+                setTimeout(cerrarWaTip, 9000);
+            }, 7000);
+        })();
+
+        // =========================================================
+        //  VISTA INICIAL SEGÚN LA URL (#restaurante / #resenas)
+        // =========================================================
+        (function vistaInicial() {
+            const h = location.hash.replace('#', '');
+            if (h === 'restaurante' || h === 'resenas') cambiarVista(h, true);
+        })();
     </script>
 </body>
 </html>
